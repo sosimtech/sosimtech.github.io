@@ -1,6 +1,13 @@
 # SoSimTech
 
-> SoSimTech (Sosimtech Solutions) is a custom software development company that helps startups and mid-size businesses build great websites and intuitive mobile apps. It offers full-cycle services — from design and development to testing and SEO — so clients can focus on their core business while SoSimTech handles the technology.
+> SoSimTech (Sosimtech Solutions) is a software studio that builds its own products — Pixola and PDFchai — and custom software for startups and mid-size businesses: great websites and intuitive mobile apps, from design and development to testing and SEO.
+
+## Products
+
+- [Pixola](https://pixola.co/): a curated gallery of AI-made images with the exact prompt behind every look. Browse editorial drops, compare each look against its starting frame, and take the prompt to the AI app you already use. Android & iOS, free to browse.
+- [PDFchai](https://pdfchai.com/): a template-based PDF generator for invoices, quotations, receipts and shop paperwork. Pick a template, fill the form, generate the PDF entirely on-device — nothing you type is uploaded or stored online. Android & iOS, free download, works offline.
+- [Pixola product page](https://www.sosimtech.com/products/pixola.html): features, how it works, availability and FAQ.
+- [PDFchai product page](https://www.sosimtech.com/products/pdfchai.html): features, how it works, availability and FAQ.
 
 ## Services
 
@@ -17,9 +24,12 @@
 
 - Vaibhav Soni — Founder
 - Nikhil Sen — Project Manager
+- Mahesh Sunkanapally, Sajan Kumar, Rahul Kumar — Software Engineers
+- Md Danish — Assistant Software Engineer
+- Satyam Tibole — QA Engineer
+- Vivek Mahobia — SEO Executive Manager
 - Kumar Ronak — Advisor (VP Technology, fintech leader)
 - Sourav Ray — Advisor (Developer, Architect, Fractional CTO)
-- Plus software engineers, a QA engineer, an assistant engineer and an SEO executive manager.
 
 ## Contact
 
