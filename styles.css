@@ -102,6 +102,7 @@ section[id]{scroll-margin-top:94px}
 .hero-stats dd{font-size:.8rem;line-height:1.4;color:#8f97bb;margin-top:.25rem}
 .hero-media{margin:3.4rem 0 0;border-radius:24px;overflow:hidden;border:1px solid rgba(255,255,255,.12);background:#0d1126;box-shadow:var(--shadow-lg)}
 .hero-media img{width:100%;height:auto;aspect-ratio:2.75/1;object-fit:cover;object-position:50% 44%}
+.hero-media-frame{overflow:hidden}
 .hero-media-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.65rem 1.6rem;padding:.95rem 1.4rem;background:#0d1126;border-top:1px solid rgba(255,255,255,.08)}
 .hmb-label{display:inline-flex;align-items:center;gap:.5rem;font-family:var(--font-d);font-weight:600;font-size:.86rem;color:#fff;white-space:nowrap}
 .hmb-label svg{width:16px;height:16px;flex:none;color:var(--gold)}
@@ -122,7 +123,7 @@ section[id]{scroll-margin-top:94px}
 @media(max-width:1020px){.proof-in{grid-template-columns:1fr;justify-items:start;gap:1rem}.proof-note{text-align:left}}
 
 /* ---------- Products ---------- */
-.products{background:var(--ink);padding:0 0 110px;position:relative}
+.products{background:var(--ink);padding:56px 0 110px;position:relative}
 .products::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 400px at 12% 0%,rgba(106,92,255,.25),transparent 65%)}
 .products .wrap{position:relative}
 .products .sec-head h2{color:#fff}
@@ -208,9 +209,9 @@ section[id]{scroll-margin-top:94px}
 
 /* ---------- Studio / motto ---------- */
 .studio-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.studio-img{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);position:relative}
-.studio-img img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
-.studio-badge{position:absolute;left:18px;bottom:18px;background:rgba(16,20,43,.88);backdrop-filter:blur(8px);color:#fff;border-radius:16px;padding:.9rem 1.15rem;font-family:var(--font-d)}
+.studio-img{border-radius:28px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.studio-img img{width:100%;height:auto;object-fit:cover;aspect-ratio:4/3;flex:none}
+.studio-badge{order:1;background:var(--ink);color:#fff;padding:1rem 1.3rem;font-family:var(--font-d)}
 .studio-badge b{display:block;font-size:1.05rem}
 .studio-badge span{font-size:.82rem;color:#aab1cf;font-family:var(--font-b)}
 .studio-copy h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-bottom:1.1rem}
@@ -222,7 +223,7 @@ section[id]{scroll-margin-top:94px}
 /* ---------- Team ---------- */
 .team{background:#fff;border-block:1px solid var(--line)}
 .team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0 30px;border-top:1px solid var(--line)}
-.member{display:flex;align-items:center;gap:1rem;padding:1rem .1rem;border-bottom:1px solid var(--line);background:none}
+.member{display:flex;align-items:center;gap:1rem;padding:1rem .75rem;border-bottom:1px solid var(--line);background:none}
 .member img{width:70px;height:70px;flex:none;aspect-ratio:1/1;object-fit:cover;object-position:top center;border-radius:20px;filter:grayscale(.35);transition:filter .22s ease,transform .22s ease,box-shadow .22s ease}
 .member figcaption{padding:0;min-width:0}
 .member h3{font-size:1rem;line-height:1.25;transition:color .18s ease}
@@ -388,6 +389,11 @@ section[id]{scroll-margin-top:94px}
   .invoice-paper .sheet-total b{font-size:1.05rem}
 }
 
+/* small phones: reserve room for the PRIVATE stamp so it can't sit on the eyebrow */
+@media(max-width:380px){
+  .sheet-eyebrow{padding-right:76px}
+}
+
 @media(max-width:1020px){
   .team-grid{grid-template-columns:repeat(2,1fr);gap:0 26px}
 }
@@ -419,7 +425,8 @@ section[id]{scroll-margin-top:94px}
 /* ---------- Audit fixes ---------- */
 @media(max-width:800px){.nav-links{display:none}.burger{display:flex}}
 @media(min-width:761px){.hero h1{font-size:clamp(3.15rem,5.6vw,4.5rem)}}
-@media(max-width:1020px){.studio-img{max-width:640px;width:100%;margin-inline:auto}.collage{aspect-ratio:1.5/1}}
+@media(max-width:1020px){.studio-img{max-width:640px;width:100%;margin-inline:auto}}
+@media(min-width:761px) and (max-width:1020px){.collage{aspect-ratio:1.5/1}}
 @media(max-width:480px){.hero-pill{align-items:flex-start}.hero-pill .dot{margin-top:.45em}}
 @media(prefers-reduced-motion:reduce){.ticker-track{animation:none}.hero-glow{animation:none}}
 
@@ -594,17 +601,20 @@ section[id]{scroll-margin-top:94px}
 .studio-img img{transition:transform .8s var(--ease-out)}
 .studio-img:hover img{transform:scale(1.03)}
 .studio-badge{transition:transform .4s var(--ease-out)}
-.studio-img:hover .studio-badge{transform:translateY(-4px)}
+.studio-img:hover .studio-badge{transform:none}
 .studio-points li{transition:transform .25s var(--ease-out)}
 .studio-points li:hover{transform:translateX(4px)}
 .studio-points svg{transition:transform .3s var(--ease-spring)}
 .studio-points li:hover svg{transform:scale(1.2) rotate(-8deg)}
 
 /* Team + advisors */
-.member{transition:background .25s ease}
-.member:hover{background:var(--mist);border-radius:14px}
-.member img{transition:filter .3s ease,transform .35s var(--ease-spring),box-shadow .3s ease}
-.member:hover img{transform:translateY(-2px) scale(1.05)}
+.member{transition:background-color .3s var(--ease-out),border-color .3s var(--ease-out),border-radius .3s var(--ease-out)}
+.member:hover{background:var(--mist);border-color:transparent;border-radius:14px}
+.member img{transition:filter .3s var(--ease-out),box-shadow .3s var(--ease-out)}
+.member:hover img{transform:none;box-shadow:inset 0 0 0 2px var(--gold)}
+.member h3{transition:color .3s var(--ease-out)}
+.member p{transition:color .3s var(--ease-out)}
+.member:hover p{color:var(--text)}
 .advisor{transition:transform .35s var(--ease-out),box-shadow .35s ease}
 .advisor:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
 .advisor img{transition:transform .35s var(--ease-spring),border-color .3s ease}
@@ -644,9 +654,9 @@ section[id]{scroll-margin-top:94px}
   .way{--spot:rgba(255,255,255,.09)}
   .svc:hover{padding-left:1.6rem}
   .collage,.invoice-stage{transition:transform .4s var(--ease-out);will-change:transform}
-  .btn-primary{transform:translate(var(--mx,0px),var(--my,0px))}
-  .btn-primary:hover{transform:translate(var(--mx,0px),calc(var(--my,0px) - 2px))}
-  .btn-primary:active{transform:translate(var(--mx,0px),var(--my,0px)) scale(.97)}
+  .btn-primary{transform:translate(var(--btn-mx,0px),var(--btn-my,0px))}
+  .btn-primary:hover{transform:translate(var(--btn-mx,0px),calc(var(--btn-my,0px) - 2px))}
+  .btn-primary:active{transform:translate(var(--btn-mx,0px),var(--btn-my,0px)) scale(.97)}
 }
 
 /* Reduced motion: kill delays too (the block above sets durations near-zero,

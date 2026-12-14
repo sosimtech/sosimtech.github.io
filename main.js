@@ -142,17 +142,19 @@
         });
       });
 
+    // Magnetic buttons use their own --btn-mx/--btn-my vars: --mx/--my are
+    // inherited from parent cards (spotlight), which would fling the button away.
     document.querySelectorAll(".btn-primary").forEach(function (el) {
       el.addEventListener("pointermove", function (e) {
         var r = el.getBoundingClientRect();
         var dx = e.clientX - (r.left + r.width / 2);
         var dy = e.clientY - (r.top + r.height / 2);
-        el.style.setProperty("--mx", clamp(dx * 0.16, -6, 6) + "px");
-        el.style.setProperty("--my", clamp(dy * 0.16, -5, 5) + "px");
+        el.style.setProperty("--btn-mx", clamp(dx * 0.16, -6, 6) + "px");
+        el.style.setProperty("--btn-my", clamp(dy * 0.16, -5, 5) + "px");
       });
       el.addEventListener("pointerleave", function () {
-        el.style.removeProperty("--mx");
-        el.style.removeProperty("--my");
+        el.style.removeProperty("--btn-mx");
+        el.style.removeProperty("--btn-my");
       });
     });
 
