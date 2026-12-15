@@ -323,17 +323,17 @@ body.menu-open{overflow:hidden}
 .invoice-stage{position:relative;width:100%;max-width:480px;padding:26px clamp(16px,3.2vw,42px) 20px;perspective:900px}
 .invoice-behind{position:absolute;inset:9% 7% 4% 11%;border-radius:16px;background:var(--sun);transform:rotate(4.5deg);transition:transform .5s var(--ease);box-shadow:0 20px 40px -20px rgba(0,0,0,.5)}
 .invoice-paper{position:relative;z-index:1;background:#FBF7EE;color:var(--ink);border-radius:12px;padding:clamp(20px,2.8vw,28px);transform:rotate(-2.2deg);box-shadow:0 34px 60px -26px rgba(0,0,0,.65);transition:transform .55s var(--ease)}
-.sheet-stamp{position:absolute;top:16px;right:16px;border:2px solid var(--tang);color:var(--tang);font-family:var(--font-m);font-weight:700;font-size:.62rem;letter-spacing:.14em;padding:.28rem .5rem;border-radius:6px;transform:rotate(6deg);opacity:.9;background:rgba(251,247,238,.6)}
+.sheet-stamp{position:absolute;top:16px;right:16px;border:2px solid #B33212;color:#B33212;font-family:var(--font-m);font-weight:700;font-size:.62rem;letter-spacing:.14em;padding:.28rem .5rem;border-radius:6px;transform:rotate(6deg);opacity:.9;background:rgba(251,247,238,.6)}
 .sheet-eyebrow{font-family:var(--font-m);font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:var(--blue);margin-bottom:.45rem}
 .sheet-co{font-family:var(--font-d);font-weight:800;font-size:clamp(1.25rem,2.2vw,1.6rem);letter-spacing:-.02em;line-height:1.1}
 .sheet-sub{font-family:var(--font-m);font-size:.56rem;letter-spacing:.02em;color:#6C6555;margin:5px 0 12px;padding-bottom:10px;border-bottom:1.5px dashed rgba(19,19,19,.25);padding-right:66px;line-height:1.6}
 .invoice-table{width:100%;border-collapse:collapse;font-size:.78rem}
-.invoice-table th{font-family:var(--font-m);font-size:.55rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#7A7262;text-align:left;padding:0 0 5px;border-bottom:1.5px solid var(--ink)}
+.invoice-table th{font-family:var(--font-m);font-size:.55rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:#6E6758;text-align:left;padding:0 0 5px;border-bottom:1.5px solid var(--ink)}
 .invoice-table td{padding:8px 0;border-bottom:1px solid rgba(19,19,19,.1);color:#2B2924;vertical-align:top;line-height:1.35}
 .invoice-table tr:last-child td{border-bottom:0}
 .invoice-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-left:8px}
 .sheet-total{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px;padding-top:10px;border-top:2px solid var(--ink)}
-.sheet-total span{font-family:var(--font-m);font-size:.55rem;letter-spacing:.04em;text-transform:uppercase;color:#7A7262;line-height:1.5}
+.sheet-total span{font-family:var(--font-m);font-size:.55rem;letter-spacing:.04em;text-transform:uppercase;color:#6E6758;line-height:1.5}
 .sheet-total b{font-family:var(--font-d);font-weight:800;font-size:clamp(1.1rem,2vw,1.35rem);letter-spacing:-.02em;white-space:nowrap}
 .invoice-foot{font-family:var(--font-m);font-size:.55rem;letter-spacing:.03em;color:#766E5E;margin-top:9px}
 .gen-stamp{position:absolute;right:12px;bottom:102px;z-index:4;font-family:var(--font-m);font-weight:700;font-size:.58rem;letter-spacing:.09em;text-transform:uppercase;color:#0B7A44;border:2px solid currentColor;border-radius:8px;padding:.3rem .5rem;background:rgba(251,247,238,.82);opacity:0;transform:rotate(-9deg) scale(1.6);pointer-events:none;transition:opacity .2s,transform .18s;white-space:nowrap}
@@ -357,7 +357,7 @@ body.menu-open{overflow:hidden}
 .tagline-kicker{font-family:var(--font-m);font-weight:500;font-size:.68rem;letter-spacing:.13em;text-transform:uppercase;color:var(--blue);padding-top:.72rem}
 .tagline-kicker::before{content:"✳";color:var(--tang);margin-right:.55rem}
 .tagline-text{font-family:var(--font-d);font-weight:700;font-size:clamp(1.75rem,3.7vw,3.15rem);line-height:1.09;letter-spacing:-.03em;color:var(--ink);max-width:26ch;text-wrap:balance}
-.tagline-text .w{color:rgba(19,19,19,.18);transition:color .5s var(--ease)}
+.tagline-text .w{color:#7A7569;transition:color .5s var(--ease)}
 .tagline-text.in .w{color:var(--ink)}
 
 /* ============================================================

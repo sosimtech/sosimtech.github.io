@@ -46,3 +46,23 @@ python3 -m http.server 8791
 ```
 
 No build step, no package manager. Edit the files and push.
+
+## SEO, GEO & performance
+
+- On-page SEO: unique titles/descriptions, canonical URLs, Open Graph + Twitter cards, one H1 per
+  page, descriptive alt text, semantic headings, 404 noindex.
+- Structured data (validated JSON-LD): Organization, WebSite, WebPage, FAQPage, SoftwareApplication
+  and BreadcrumbList.
+- Crawling: `robots.txt` (explicitly allows search and AI crawlers), `sitemap.xml`, and
+  `llms.txt` / `llms-full.txt` for AI answer engines. Pages link to `llms.txt` via
+  `rel="alternate"`.
+- Images are served as optimised WebP at display-appropriate sizes, with responsive `srcset` for
+  the hero and gallery; the team/advisor portraits and product icons use small thumbnails.
+- Fonts are self-hosted and preloaded; no third-party font requests.
+- Lighthouse (local, mobile throttling): Home 91, Pixola 91, PDFchai 95 performance; accessibility,
+  best practices and SEO 100. Desktop Home: 100 across the board. CLS is 0 on every page.
+- Re-run an audit locally with:
+  ```sh
+  CHROME_PATH="/path/to/Chrome" npx lighthouse http://localhost:8791/ \
+    --only-categories=performance,seo,accessibility,best-practices --view
+  ```

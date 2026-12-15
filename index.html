@@ -12,11 +12,13 @@
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
 <meta name="theme-color" content="#F2EDE2" />
 <link rel="canonical" href="https://www.sosimtech.com/" />
+<link rel="alternate" type="text/plain" href="https://www.sosimtech.com/llms.txt" title="LLM-friendly site summary" />
+<meta name="author" content="SoSimTech" />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-sans-latin.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/syne-latin.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-italic-latin.woff2" crossorigin />
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/jetbrains-mono-latin.woff2" crossorigin />
-<link rel="preload" as="image" href="assets/hero-team.jpg" fetchpriority="high" />
+<link rel="preload" as="image" href="assets/hero-team-800.webp" imagesrcset="assets/hero-team-800.webp 800w, assets/hero-team-1000.webp 1000w, assets/hero-team-1400.webp 1400w" imagesizes="(max-width: 980px) 92vw, 55vw" fetchpriority="high" />
 <link rel="stylesheet" href="styles.css" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="SoSimTech" />
@@ -24,6 +26,7 @@
 <meta property="og:description" content="We ship our own apps — Pixola and PDFchai — and build custom web &amp; mobile software for startups and businesses." />
 <meta property="og:url" content="https://www.sosimtech.com/" />
 <meta property="og:image" content="https://www.sosimtech.com/assets/og-card.jpg" />
+<meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:image:alt" content="SoSimTech — Software that ships. Makers of Pixola and PDFchai." />
@@ -32,9 +35,10 @@
 <meta name="twitter:title" content="SoSimTech | Software Studio Behind Pixola &amp; PDFchai" />
 <meta name="twitter:description" content="We ship our own apps — Pixola and PDFchai — and build custom web &amp; mobile software for startups and businesses." />
 <meta name="twitter:image" content="https://www.sosimtech.com/assets/og-card.jpg" />
+<meta name="twitter:image:alt" content="SoSimTech — Software that ships. Makers of Pixola and PDFchai." />
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://www.sosimtech.com/#organization","name":"SoSimTech","alternateName":"Sosimtech Solutions","url":"https://www.sosimtech.com/","logo":"https://www.sosimtech.com/favicon-512.png","email":"admin@sosimtech.com","telephone":"+91-8955-155-073","contactPoint":{"@type":"ContactPoint","telephone":"+91-8955-155-073","contactType":"customer service","availableLanguage":["English"]},"description":"Software studio that builds its own products — Pixola, a curated AI gallery with the exact prompt behind every look, and PDFchai, an on-device PDF invoice generator — and custom software for startups and mid-size businesses.","areaServed":"Worldwide","sameAs":["https://www.linkedin.com/company/sosimtechsolutions","https://www.instagram.com/sosimtech/"],"founder":{"@type":"Person","name":"Vaibhav Soni","jobTitle":"Founder"},"knowsAbout":["Web Development","Mobile App Development","Software Testing","SEO and Digital Marketing","Chrome Extension Development","Internet of Things","Payroll Management Systems","Dedicated Development Teams","Pixola","PDFchai"],
+{"@type":"Organization","@id":"https://www.sosimtech.com/#organization","name":"SoSimTech","alternateName":"Sosimtech Solutions","slogan":"Solutions made simple.","url":"https://www.sosimtech.com/","logo":"https://www.sosimtech.com/favicon-512.png","email":"admin@sosimtech.com","telephone":"+91-8955-155-073","contactPoint":{"@type":"ContactPoint","telephone":"+91-8955-155-073","contactType":"customer service","availableLanguage":["English"]},"description":"Software studio that builds its own products — Pixola, a curated AI gallery with the exact prompt behind every look, and PDFchai, an on-device PDF invoice generator — and custom software for startups and mid-size businesses.","areaServed":"Worldwide","sameAs":["https://www.linkedin.com/company/sosimtechsolutions","https://www.instagram.com/sosimtech/"],"founder":{"@type":"Person","name":"Vaibhav Soni","jobTitle":"Founder"},"knowsAbout":["Web Development","Mobile App Development","Software Testing","SEO and Digital Marketing","Chrome Extension Development","Internet of Things","Payroll Management Systems","Dedicated Development Teams","Pixola","PDFchai"],
 "hasOfferCatalog":{"@type":"OfferCatalog","name":"IT Services","itemListElement":[
 {"@type":"Offer","itemOffered":{"@type":"Service","name":"Web Development"}},
 {"@type":"Offer","itemOffered":{"@type":"Service","name":"Mobile App Development (Mobility)"}},
@@ -148,7 +152,7 @@
     <div class="hero-gallery">
       <figure class="tile-photo reveal">
         <div class="tile-photo-in">
-          <img src="assets/hero-team.jpg" alt="The SoSimTech team working together on laptops around a shared studio table" width="1400" height="934" fetchpriority="high" />
+          <img src="assets/hero-team-800.webp" srcset="assets/hero-team-800.webp 800w, assets/hero-team-1000.webp 1000w, assets/hero-team-1400.webp 1400w" sizes="(max-width: 980px) 92vw, 55vw" alt="The SoSimTech team working together on laptops around a shared studio table" width="1400" height="934" fetchpriority="high" decoding="async" />
           <div class="spin-badge" aria-hidden="true">
             <svg class="badge-ring" viewBox="0 0 120 120">
               <defs><path id="badgeCircle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
@@ -164,22 +168,22 @@
       </figure>
 
       <div class="hero-tiles">
-        <a class="tile-product tile-pixola reveal" href="products/pixola.html" aria-label="Explore Pixola, our AI look gallery">
+        <a class="tile-product tile-pixola reveal" href="products/pixola.html">
           <span class="tp-top">
-            <span class="tp-icon"><img src="assets/products/pixola-icon.png" alt="" width="96" height="96" /></span>
+            <span class="tp-icon"><img src="assets/products/pixola-icon-192.webp" alt="" width="192" height="192" /></span>
             <span class="tp-name">Pixola<small>AI look gallery</small></span>
             <span class="tp-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
           </span>
           <span class="tp-shots" aria-hidden="true">
-            <img class="tp-shot-a" src="assets/products/pixola-neon-muse.webp" alt="" width="960" height="1320" loading="lazy" />
-            <img class="tp-shot-b" src="assets/products/pixola-couture-cobalt.webp" alt="" width="480" height="710" loading="lazy" />
+            <img class="tp-shot-a" src="assets/products/pixola-neon-muse-360.webp" alt="" width="360" height="495" loading="lazy" decoding="async" />
+            <img class="tp-shot-b" src="assets/products/pixola-couture-cobalt-320.webp" alt="" width="320" height="473" loading="lazy" decoding="async" />
           </span>
           <span class="tp-line">Find the look, <em>keep the prompt.</em></span>
         </a>
 
-        <a class="tile-product tile-pdfchai reveal" href="products/pdfchai.html" aria-label="Explore PDFchai, our on-device PDF generator">
+        <a class="tile-product tile-pdfchai reveal" href="products/pdfchai.html">
           <span class="tp-top">
-            <span class="tp-icon"><img src="assets/products/pdfchai-icon.png" alt="" width="96" height="96" /></span>
+            <span class="tp-icon"><img src="assets/products/pdfchai-icon-192.webp" alt="" width="192" height="192" /></span>
             <span class="tp-name">PDFchai<small>On-device PDFs</small></span>
             <span class="tp-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
           </span>
@@ -237,7 +241,7 @@
         <div class="room-grid">
           <div class="room-copy">
             <div class="r-top">
-              <span class="r-icon"><img src="assets/products/pixola-icon.png" alt="Pixola app icon" width="96" height="96" loading="lazy" /></span>
+              <span class="r-icon"><img src="assets/products/pixola-icon-192.webp" alt="Pixola app icon" width="192" height="192" loading="lazy" decoding="async" /></span>
               <span class="r-tag"><b>Pixola</b><span>AI look gallery · Own product</span></span>
             </div>
             <h3>Pixola — find the look, <span class="serif">keep the prompt.</span></h3>
@@ -257,8 +261,8 @@
 
           <div class="room-visual">
             <div class="look-compare" data-compare tabindex="0" role="slider" aria-label="Drag to compare two Pixola looks: Neon Muse and Cobalt Muse" aria-valuemin="6" aria-valuemax="94" aria-valuenow="54" style="--pos:54%">
-              <img class="lc-img lc-b" src="assets/products/pixola-couture-cobalt.webp" alt="Pixola look — Cobalt Muse in a tiered navy gown against golden-lit columns" width="480" height="710" loading="lazy" draggable="false" />
-              <span class="lc-frame lc-a" aria-hidden="true"><img class="lc-img" src="assets/products/pixola-neon-muse.webp" alt="" width="960" height="1320" loading="lazy" draggable="false" /></span>
+              <img class="lc-img lc-b" src="assets/products/pixola-couture-cobalt.webp" srcset="assets/products/pixola-couture-cobalt-320.webp 320w, assets/products/pixola-couture-cobalt.webp 480w" sizes="(max-width: 980px) 90vw, 42vw" alt="Pixola look — Cobalt Muse in a tiered navy gown against golden-lit columns" width="480" height="710" loading="lazy" decoding="async" draggable="false" />
+              <span class="lc-frame lc-a" aria-hidden="true"><img class="lc-img" src="assets/products/pixola-neon-muse-800.webp" srcset="assets/products/pixola-neon-muse-360.webp 360w, assets/products/pixola-neon-muse-800.webp 800w" sizes="(max-width: 980px) 90vw, 42vw" alt="" width="800" height="1100" loading="lazy" decoding="async" draggable="false" /></span>
               <span class="lc-label lc-label-a">Neon Muse</span>
               <span class="lc-label lc-label-b">Cobalt Muse</span>
               <span class="lc-handle" aria-hidden="true"><span class="lc-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg></span></span>
@@ -316,7 +320,7 @@
           </div>
           <div class="room-copy">
             <div class="r-top">
-              <span class="r-icon"><img src="assets/products/pdfchai-icon.png" alt="PDFchai app icon" width="96" height="96" loading="lazy" /></span>
+              <span class="r-icon"><img src="assets/products/pdfchai-icon-192.webp" alt="PDFchai app icon" width="192" height="192" loading="lazy" decoding="async" /></span>
               <span class="r-tag"><b>PDFchai</b><span>On-device PDF generator · Own product</span></span>
             </div>
             <h3>PDFchai — invoices that never leave your <span class="serif">pocket.</span></h3>
@@ -471,7 +475,7 @@
       </div>
       <div class="studio-visual reveal">
         <div class="studio-photo">
-          <img src="assets/hero-team.jpg" alt="The SoSimTech team collaborating around a shared studio table" width="1400" height="934" loading="lazy" decoding="async" />
+          <img src="assets/hero-team-800.webp" alt="The SoSimTech team collaborating around a shared studio table" width="800" height="534" loading="lazy" decoding="async" />
           <div class="studio-sticker"><b>Product studio,<br />not an agency desk</b><span>Makers of Pixola &amp; PDFchai</span></div>
           <div class="studio-chip"><svg viewBox="0 0 160 235" aria-hidden="true"><use href="#pin"/></svg>Ideas in, products out</div>
         </div>
@@ -492,23 +496,23 @@
     </div>
 
     <div class="team-grid reveal" data-stagger>
-      <figure class="member"><div class="member-photo"><img src="assets/vaibhav.jpeg" alt="Portrait of Vaibhav Soni, Founder of SoSimTech" loading="lazy" decoding="async" width="600" height="600" /><span class="member-id">01</span></div><figcaption><h3>Vaibhav Soni</h3><p>Founder</p></figcaption></figure>
-      <figure class="member"><div class="member-photo"><img src="assets/nikhilSen.1a1aa659.e92851e5.jpg" alt="Portrait of Nikhil Sen, Project Manager at SoSimTech" loading="lazy" decoding="async" width="571" height="571" /><span class="member-id">02</span></div><figcaption><h3>Nikhil Sen</h3><p>Project Manager</p></figcaption></figure>
-      <figure class="member"><div class="member-photo"><img src="assets/mahesh-sunkanapally.jpg" alt="Portrait of Mahesh Sunkanapally, Software Engineer at SoSimTech" loading="lazy" decoding="async" width="389" height="500" /><span class="member-id">03</span></div><figcaption><h3>Mahesh Sunkanapally</h3><p>Software Engineer</p></figcaption></figure>
-      <figure class="member"><div class="member-photo"><img src="assets/sajan.c7ab52e2.43a9f7d9.jpg" alt="Portrait of Sajan Kumar, Software Engineer at SoSimTech" loading="lazy" decoding="async" width="540" height="540" /><span class="member-id">04</span></div><figcaption><h3>Sajan Kumar</h3><p>Software Engineer</p></figcaption></figure>
-      <figure class="member"><div class="member-photo"><img src="assets/rahulK.3a4b90d1.3a4b90d1.jpg" alt="Portrait of Rahul Kumar, Software Engineer at SoSimTech" loading="lazy" decoding="async" width="420" height="420" /><span class="member-id">05</span></div><figcaption><h3>Rahul Kumar</h3><p>Software Engineer</p></figcaption></figure>
-      <figure class="member"><div class="member-photo"><img src="assets/den.jpg" alt="Portrait of Md Danish, Assistant Software Engineer at SoSimTech" loading="lazy" decoding="async" width="800" height="800" /><span class="member-id">06</span></div><figcaption><h3>Md Danish</h3><p>Assistant Software Engineer</p></figcaption></figure>
-      <figure class="member"><div class="member-photo"><img src="assets/satyamTibole.9aa68cfb.png" alt="Portrait of Satyam Tibole, QA Engineer at SoSimTech" loading="lazy" decoding="async" width="511" height="511" /><span class="member-id">07</span></div><figcaption><h3>Satyam Tibole</h3><p>QA Engineer</p></figcaption></figure>
-      <figure class="member"><div class="member-photo"><img src="assets/vivekMahobia.jpg" alt="Portrait of Vivek Mahobia, SEO Executive Manager at SoSimTech" loading="lazy" decoding="async" width="400" height="400" /><span class="member-id">08</span></div><figcaption><h3>Vivek Mahobia</h3><p>SEO Executive Manager</p></figcaption></figure>
+      <figure class="member"><div class="member-photo"><img src="assets/team/vaibhav.webp" alt="Portrait of Vaibhav Soni, Founder of SoSimTech" loading="lazy" decoding="async" width="320" height="320" /><span class="member-id">01</span></div><figcaption><h3>Vaibhav Soni</h3><p>Founder</p></figcaption></figure>
+      <figure class="member"><div class="member-photo"><img src="assets/team/nikhil-sen.webp" alt="Portrait of Nikhil Sen, Project Manager at SoSimTech" loading="lazy" decoding="async" width="320" height="320" /><span class="member-id">02</span></div><figcaption><h3>Nikhil Sen</h3><p>Project Manager</p></figcaption></figure>
+      <figure class="member"><div class="member-photo"><img src="assets/team/mahesh.webp" alt="Portrait of Mahesh Sunkanapally, Software Engineer at SoSimTech" loading="lazy" decoding="async" width="320" height="411" /><span class="member-id">03</span></div><figcaption><h3>Mahesh Sunkanapally</h3><p>Software Engineer</p></figcaption></figure>
+      <figure class="member"><div class="member-photo"><img src="assets/team/sajan.webp" alt="Portrait of Sajan Kumar, Software Engineer at SoSimTech" loading="lazy" decoding="async" width="320" height="320" /><span class="member-id">04</span></div><figcaption><h3>Sajan Kumar</h3><p>Software Engineer</p></figcaption></figure>
+      <figure class="member"><div class="member-photo"><img src="assets/team/rahul.webp" alt="Portrait of Rahul Kumar, Software Engineer at SoSimTech" loading="lazy" decoding="async" width="320" height="320" /><span class="member-id">05</span></div><figcaption><h3>Rahul Kumar</h3><p>Software Engineer</p></figcaption></figure>
+      <figure class="member"><div class="member-photo"><img src="assets/team/danish.webp" alt="Portrait of Md Danish, Assistant Software Engineer at SoSimTech" loading="lazy" decoding="async" width="320" height="320" /><span class="member-id">06</span></div><figcaption><h3>Md Danish</h3><p>Assistant Software Engineer</p></figcaption></figure>
+      <figure class="member"><div class="member-photo"><img src="assets/team/satyam.webp" alt="Portrait of Satyam Tibole, QA Engineer at SoSimTech" loading="lazy" decoding="async" width="320" height="320" /><span class="member-id">07</span></div><figcaption><h3>Satyam Tibole</h3><p>QA Engineer</p></figcaption></figure>
+      <figure class="member"><div class="member-photo"><img src="assets/team/vivek.webp" alt="Portrait of Vivek Mahobia, SEO Executive Manager at SoSimTech" loading="lazy" decoding="async" width="320" height="320" /><span class="member-id">08</span></div><figcaption><h3>Vivek Mahobia</h3><p>SEO Executive Manager</p></figcaption></figure>
     </div>
 
     <div class="advisors reveal" data-stagger>
       <div class="advisor">
-        <img src="assets/ronak.jpeg" alt="Portrait of Kumar Ronak, Advisor at SoSimTech" loading="lazy" decoding="async" width="800" height="800" />
+        <img src="assets/team/ronak.webp" alt="Portrait of Kumar Ronak, Advisor at SoSimTech" loading="lazy" decoding="async" width="320" height="320" />
         <div><span class="adv-tag">Advisor</span><h3>Kumar Ronak</h3><p>VP Technology, fintech leader — built &amp; scaled startups</p></div>
       </div>
       <div class="advisor">
-        <img src="assets/sourav.jpeg" alt="Portrait of Sourav Ray, Advisor at SoSimTech" loading="lazy" decoding="async" width="614" height="614" />
+        <img src="assets/team/sourav.webp" alt="Portrait of Sourav Ray, Advisor at SoSimTech" loading="lazy" decoding="async" width="320" height="320" />
         <div><span class="adv-tag">Advisor</span><h3>Sourav Ray</h3><p>Developer, architect &amp; fractional CTO</p></div>
       </div>
       <a class="advisor advisor-hire" href="https://www.linkedin.com/company/sosimtechsolutions/jobs" target="_blank" rel="noopener">

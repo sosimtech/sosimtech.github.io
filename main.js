@@ -529,12 +529,10 @@
   var tagline = document.querySelector("[data-words]");
   if (tagline) {
     var tagWords = tagline.textContent.trim().split(/\s+/);
-    tagline.setAttribute("aria-label", tagWords.join(" "));
     tagline.textContent = "";
     tagWords.forEach(function (word, i) {
       var span = document.createElement("span");
       span.className = "w";
-      span.setAttribute("aria-hidden", "true");
       span.textContent = word;
       if (!reduced) span.style.transitionDelay = Math.min(i * 40, 720) + "ms";
       tagline.appendChild(span);

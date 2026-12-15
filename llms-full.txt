@@ -1,0 +1,144 @@
+# SoSimTech — full site content for AI systems
+
+Source: https://www.sosimtech.com/ · Last updated: 2026-12-15
+Canonical short summary: https://www.sosimtech.com/llms.txt
+
+## About
+
+SoSimTech (Sosimtech Solutions) is a software studio that builds its own products and custom software for startups and growing businesses of every size. It ships Pixola (an AI look gallery with the exact prompt behind every look) and PDFchai (an on-device PDF generator for invoices, quotations, receipts and shop paperwork). The studio covers design, development, testing/QA, SEO and dedicated teams, with the tagline “Solutions made simple.”
+
+- Studio / product company, not an agency desk: the same team that maintains Pixola and PDFchai builds client products.
+- Scope: web platforms, mobile apps (iOS & Android), AI products, Chrome extensions, IoT/wireless, payroll systems, QA/testing, SEO/digital marketing and extended development teams.
+- Working style: honest timelines, one team from idea to app-store listing, advisors with engineering/product/market experience.
+- Response: within a few hours; free scoping call with no obligation.
+
+## Products
+
+### Pixola
+URL: https://pixola.co/ · Detail: https://www.sosimtech.com/products/pixola.html
+Curated gallery of AI-made images with the exact prompt behind every look.
+
+- Editorial drops in small curated batches.
+- Before/after comparison slider on every look.
+- Search and filters by style, category or tag.
+- Favourites and ratings; optional Google sign-in to sync across devices.
+- One-tap copy/share of prompts to ChatGPT, Gemini, Grok or Perplexity.
+- Creator program: apply from Community → Become a Creator; approved creators are featured in drops and earn from prompts.
+- Free to browse; no subscription. Prompt actions use optional rewarded unlocks (two unlocks per short video, one per prompt).
+- Android and iPhone; app store listings coming soon, live gallery at pixola.co.
+- Launch facts: 5 editorial drops at launch, 11 curated looks in the preview.
+- FAQ: Pixola is not an image generator; it is a curated gallery and prompt library.
+
+### PDFchai
+URL: https://pdfchai.com/ · Detail: https://www.sosimtech.com/products/pdfchai.html
+Template-based PDF generator for invoices, quotations, receipts and shop paperwork.
+
+- 10 real-world templates: Simple Invoice, GST Tax Invoice, Quotation, Receipt, Jewellery Cost Sheet, 80mm Counter Receipt, Ledger Statement, Proforma Invoice, Delivery Challan, Cash Memo. Seven free; GST Tax Invoice, Quotation and Ledger Statement are Pro (request access). Custom templates on request.
+- 100% on-device PDF generation: bills, customer names, logos and finished PDFs stay on the phone; no uploads, no analytics/ad trackers; no account needed to make a bill.
+- Works offline after downloading templates once.
+- Live totals: item totals, subtotal, tax and discount recalculate as you type.
+- Add a shop logo to every bill.
+- Long bills paginate cleanly with repeated headings and page numbers.
+- Password-protected PDFs (Pro).
+- Identical PDF output on Android and iPhone.
+- If a user signs in, only login details, template access and a notification token are stored online.
+- Free download; app store listings coming soon; overview at pdfchai.com.
+- Fact: from template to finished PDF in about one minute.
+
+## Services
+
+- Web Development — fast, scalable websites and web platforms, designed and engineered end to end, delivered on time.
+- Mobile App Development — native-quality iOS and Android apps for phones, tablets and wearables.
+- Testing & QA — full-cycle testing for web, desktop and mobile; QA engineers on every project.
+- SEO / Digital Marketing — sustainable, low-cost managed SEO from an in-house team.
+- Chrome Extensions — extensions for Chrome and Chromium browsers, built on current APIs and shipped to the Web Store.
+- Internet of Things (IoT) — connected-device and wireless solutions engineered to a realistic budget.
+- Payroll Management — salaries, deductions, bonuses and payslips in one automated system.
+- Extended Team — dedicated development or testing teams shaped to a client's roadmap for flexibility and faster time to market.
+
+The studio also welcomes custom or unusual projects: “If it runs on a phone, in a browser, or talks to a device — chances are we’ve built it before.”
+
+## Process
+
+1. Listen & scope — learn the business, users and constraints; scope a plan with honest timelines.
+2. Design & build — interfaces people understand on first tap, engineered on the same stack behind Pixola and PDFchai.
+3. Test like users — QA runs every flow as customers will, including edge cases.
+4. Launch & grow — ship, monitor and keep improving with SEO, updates and support.
+
+## Studio
+
+Small team, shipped products, serious craft. SoSimTech covers every phase — design, development, testing and growth — so clients can focus on the business while the studio handles technology. Startups, MVPs and full-scale platforms are welcome. Advisors bring deep experience in engineering, product strategy and market readiness.
+
+## Team
+
+- Vaibhav Soni — Founder
+- Nikhil Sen — Project Manager
+- Mahesh Sunkanapally — Software Engineer
+- Sajan Kumar — Software Engineer
+- Rahul Kumar — Software Engineer
+- Md Danish — Assistant Software Engineer
+- Satyam Tibole — QA Engineer
+- Vivek Mahobia — SEO Executive Manager
+- Kumar Ronak — Advisor; VP Technology, fintech leader, built and scaled startups
+- Sourav Ray — Advisor; developer, architect and fractional CTO
+
+## Frequently asked questions
+
+### What products does SoSimTech build?
+Pixola (pixola.co), a curated gallery of AI-made images with the exact prompt behind every look, and PDFchai (pdfchai.com), an on-device PDF generator for invoices and shop paperwork where nothing typed leaves the phone.
+
+### What services does SoSimTech provide?
+Web development; mobile app development; software testing and QA; SEO/digital marketing; Chrome extension development; IoT and wireless solutions; payroll management systems; dedicated extended development teams.
+
+### Does SoSimTech work with startups and MVPs?
+Yes — MVPs and full web platforms for startups and mid-size businesses, or a dedicated team. Startups and MVPs are welcome alongside full-scale platforms.
+
+### Can SoSimTech build something like Pixola or PDFchai?
+Yes. Both are reference builds. The team can build an AI gallery with a prompt library, an offline document generator, a marketplace, a dashboard or similar software.
+
+### Who founded SoSimTech?
+Vaibhav Soni. The team includes project managers, software engineers, QA engineers and SEO specialists, backed by advisors in software engineering, product strategy and market readiness.
+
+### How quickly will SoSimTech reply?
+Within a few hours via the contact form, email admin@sosimtech.com, or WhatsApp +91 89551 55073.
+
+### Is Pixola an image generator?
+No. It is a curated gallery and prompt library; users take prompts to the AI app they already use.
+
+### Do I need a subscription to use Pixola?
+No. Browsing, favourites, ratings and the prompt library are free. Prompt actions use optional rewarded unlocks; no subscription.
+
+### Where can I get the Pixola app?
+Pixola is built for Android and iPhone. App store listings are coming soon; the live gallery is at pixola.co.
+
+### Can I become a creator in Pixola?
+Yes — apply from Community → Become a Creator inside the app. Approved creators are featured in editorial drops and earn from their prompts.
+
+### Does PDFchai data leave my phone?
+No. Bill entries, customer names, logos and finished PDFs are generated and stored on the device. If signed in, only login details, template access and a notification token are stored online.
+
+### Do I need internet to make a PDFchai bill?
+Only the first time, to download templates. After that PDFchai works offline.
+
+### Will the PDF look the same on my customer’s phone?
+Yes. PDF output is identical on Android and iPhone.
+
+### Can I add my shop logo?
+Yes. Add a logo to any bill and it prints at the top.
+
+### What does PDFchai cost?
+Free download for Android and iPhone. Seven templates are free; GST Tax Invoice, Quotation and Ledger Statement are Pro formats available on request. App store listings are coming soon.
+
+## Contact & links
+
+- Website: https://www.sosimtech.com/
+- Email: admin@sosimtech.com
+- WhatsApp: +91 89551 55073 — https://wa.me/918955155073
+- Contact form: https://www.sosimtech.com/#contact
+- Careers: https://www.linkedin.com/company/sosimtechsolutions/jobs
+- LinkedIn: https://www.linkedin.com/company/sosimtechsolutions
+- Instagram: https://www.instagram.com/sosimtech/
+- Products: https://www.sosimtech.com/#products · https://www.sosimtech.com/products/pixola.html · https://www.sosimtech.com/products/pdfchai.html
+- Services: https://www.sosimtech.com/#services
+- Team: https://www.sosimtech.com/#team
+- FAQ: https://www.sosimtech.com/#faq
