@@ -10,11 +10,13 @@
 <title>SoSimTech | Software Studio Behind Pixola &amp; PDFchai</title>
 <meta name="description" content="Software studio behind Pixola and PDFchai. SoSimTech builds custom websites and mobile apps for startups and mid-size businesses — design to launch." />
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-<meta name="theme-color" content="#10142b" />
+<meta name="theme-color" content="#F2EDE2" />
 <link rel="canonical" href="https://www.sosimtech.com/" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-sans-latin.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/syne-latin.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/instrument-serif-italic-latin.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/jetbrains-mono-latin.woff2" crossorigin />
+<link rel="preload" as="image" href="assets/hero-team.jpg" fetchpriority="high" />
 <link rel="stylesheet" href="styles.css" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="SoSimTech" />
@@ -24,7 +26,7 @@
 <meta property="og:image" content="https://www.sosimtech.com/assets/og-card.jpg" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content="SoSimTech — Custom software, built end to end. Pixola and PDFchai." />
+<meta property="og:image:alt" content="SoSimTech — Software that ships. Makers of Pixola and PDFchai." />
 <meta property="og:locale" content="en_US" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="SoSimTech | Software Studio Behind Pixola &amp; PDFchai" />
@@ -61,12 +63,28 @@
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- Pinwheel mark (from the SoSimTech logo) reused as an inline symbol -->
+<svg width="0" height="0" class="svg-sprite" aria-hidden="true" focusable="false">
+  <symbol id="pin" viewBox="0 0 160 235">
+    <path d="M73.5066 82.8904C70.6323 80.7218 68.7457 77.3155 68.7457 73.4438C68.7457 73.2457 68.7951 73.0576 68.805 72.8596C63.0762 71.8892 47.7763 69.2057 31.9925 65.6706C30.3726 65.3142 28.9404 64.7696 27.607 64.1259L45.8009 99.9913C62.6811 99.9418 71.1261 87.2473 73.5066 82.8904Z"/>
+    <path d="M45.7811 103.932C45.6329 103.932 45.4847 103.932 45.3465 103.932C41.6129 107.21 20.4854 125.44 0 136.431C44.8723 142.749 57.4658 134.807 57.5942 134.718L62.6514 131.985C71.7286 119.409 74.3856 97.4762 75.1362 87.5642C70.9483 93.7134 61.6242 103.932 45.7811 103.932Z"/>
+    <path d="M80.5193 234.105H87.2161V123.132L80.5193 126.747V234.105Z"/>
+    <path d="M71.1754 66.3341C73.1707 63.6903 76.2227 61.9376 79.7094 61.6801V44.3218C79.7094 35.5386 81.0132 28.4388 83.68 22.8342L53.6335 41.8462C53.5841 41.8759 53.5248 41.866 53.4754 41.8858C53.3964 41.9255 53.347 41.9948 53.2581 42.0245C53.2581 42.0245 52.863 42.2522 52.7544 42.9949C52.5074 44.5594 53.2384 49.4808 65.3577 61.2147L71.1754 66.3341Z"/>
+    <path d="M72.6373 73.4438C72.6373 77.8304 76.203 81.4051 80.5786 81.4051C83.3442 81.4051 85.7839 79.9693 87.2062 77.8205C87.2161 77.7908 87.2062 77.7611 87.2161 77.7314C87.2457 77.6522 87.3248 77.6126 87.3643 77.5334C88.0853 76.3352 88.5298 74.9489 88.5298 73.4438C88.5298 70.5524 86.9692 68.0471 84.6678 66.651C84.648 66.6411 84.6184 66.6411 84.5986 66.6311C84.5888 66.6212 84.5789 66.6113 84.569 66.6014C83.3936 65.9083 82.0503 65.4924 80.5885 65.4924C76.1931 65.4825 72.6373 69.0572 72.6373 73.4438Z"/>
+    <path d="M68.0739 68.7898L62.7205 64.0764C52.4086 54.105 47.9342 46.9161 48.9812 42.0542C49.1886 41.064 49.6035 40.3114 50.0578 39.7569L25.7005 0L19.9322 34.8455C19.7742 35.7961 16.2776 58.1748 32.8319 61.8782C47.4008 65.1261 61.5549 67.661 68.0739 68.7898Z"/>
+    <path d="M113.776 50.7779C113.776 50.768 113.766 50.768 113.756 50.7581C113.707 50.669 113.134 49.7283 111.623 49.4114C109.924 49.055 105.983 49.3124 98.6538 55.016C93.8733 58.7392 90.4853 62.195 88.4605 64.6805C90.8607 66.849 92.4015 69.9682 92.4015 73.4537C92.4015 74.4439 92.2435 75.3846 92.0163 76.3055C99.3946 75.9986 118.112 76.1471 131.644 83.9994L113.776 50.7977C113.776 50.7878 113.776 50.7779 113.776 50.7779Z"/>
+    <path d="M100.284 93.5847L89.2013 81.5041C87.0382 83.8311 83.9862 85.3065 80.5785 85.3065C80.1044 85.3065 79.65 85.2174 79.1957 85.1679C78.7809 92.4063 76.9437 113.389 69.3579 128.371L103.918 109.685C107.899 100.625 100.6 93.8718 100.284 93.5847Z"/>
+    <path d="M112.877 10.4368C103.899 10.9814 97.2217 13.1302 92.5301 17.2197C92.5103 17.2296 92.5004 17.2495 92.4905 17.2594L92.4411 17.2891C86.3172 22.6758 83.601 31.4193 83.601 44.3218V62.0366C84.1443 62.1851 84.6974 62.3238 85.211 62.5416C87.7692 59.3135 91.73 55.4814 96.2735 51.9365C102.921 46.7577 108.442 44.6386 112.63 45.6487C113.924 45.9556 114.823 46.52 115.534 47.0944C125.461 37.519 150.124 20.8835 159.972 14.3679C150.48 12.7341 128.799 9.47631 112.877 10.4368Z"/>
+    <path d="M93.2511 80.1673L103 90.8121C106.269 93.7134 111.435 101.685 107.652 110.854L121.747 130.51L140.138 156.176L142.311 135.362C142.341 135.104 142.41 134.866 142.529 134.649C142.667 134.025 143.131 130.906 143.2 117.637C143.279 102.12 136.513 92.8222 136.099 92.2677C124.898 80.6822 102.417 79.9297 93.2511 80.1673Z"/>
+  </symbol>
+</svg>
+
 <header class="nav" id="siteNav">
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="wrap nav-in">
     <a class="brand" href="#home" aria-label="SoSimTech home">
-      <img class="logo-white" alt="SoSimTech" src="assets/sosimtech_logo_white.d8e6c3cf.d8e6c3cf.svg" />
-      <img class="logo-blue" alt="SoSimTech" src="assets/sosimtech_logo_blue.76e95075.76e95075.svg" />
+      <img class="logo-blue" alt="SoSimTech" src="assets/sosimtech_logo_blue.76e95075.76e95075.svg" width="973" height="235" />
+      <img class="logo-white" alt="SoSimTech" src="assets/sosimtech_logo_white.d8e6c3cf.d8e6c3cf.svg" width="973" height="235" />
     </a>
     <nav class="nav-links" aria-label="Primary">
       <a href="#products">Products</a>
@@ -74,316 +92,466 @@
       <a href="#studio">Studio</a>
       <a href="#team">Team</a>
       <a href="#faq">FAQ</a>
-      <a class="nav-cta" href="#contact">Start a project</a>
+      <a class="nav-cta" href="#contact">Start a project
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
     </nav>
     <button class="burger" id="menuButton" type="button" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path class="b1" d="M4 8h16"/><path class="b2" d="M4 16h16"/></svg>
     </button>
   </div>
 </header>
 <nav class="mobile-menu" id="mobileMenu" aria-label="Mobile">
-  <a href="#products">Products</a>
-  <a href="#services">Services</a>
-  <a href="#studio">Studio</a>
-  <a href="#team">Team</a>
-  <a href="#faq">FAQ</a>
-  <a href="https://www.linkedin.com/company/sosimtechsolutions/jobs" target="_blank" rel="noopener">Careers</a>
-  <a class="mm-cta" href="#contact">Start a project</a>
+  <div class="mm-links">
+    <a href="#products"><span>01</span>Products</a>
+    <a href="#services"><span>02</span>Services</a>
+    <a href="#studio"><span>03</span>Studio</a>
+    <a href="#team"><span>04</span>Team</a>
+    <a href="#faq"><span>05</span>FAQ</a>
+    <a href="#contact"><span>06</span>Contact</a>
+  </div>
+  <div class="mm-foot">
+    <a href="mailto:admin@sosimtech.com">admin@sosimtech.com</a>
+    <a href="https://wa.me/918955155073" target="_blank" rel="noopener">WhatsApp · +91 89551 55073</a>
+    <div class="mm-socials">
+      <a href="https://www.linkedin.com/company/sosimtechsolutions" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://www.instagram.com/sosimtech/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.linkedin.com/company/sosimtechsolutions/jobs" target="_blank" rel="noopener">Careers</a>
+    </div>
+  </div>
 </nav>
 
 <main id="main">
 <!-- ================= HERO ================= -->
 <section class="hero" id="home">
-  <div class="hero-glow" aria-hidden="true"></div>
-  <div class="hero-grid" aria-hidden="true"></div>
-  <div class="wrap hero-wrap">
+  <div class="wrap">
     <div class="hero-top">
-      <div class="hero-lead">
-        <p class="hero-pill"><span class="dot" aria-hidden="true"></span>Software studio for startups &amp; growing businesses</p>
-        <h1><span class="hline"><span>Custom software,</span></span><span class="hline"><span class="serif">built end to end.</span></span></h1>
-      </div>
+      <p class="hero-status"><span class="status-dot" aria-hidden="true"></span>Open for new projects</p>
+      <p class="hero-meta mono">Product studio — Web · Mobile · AI</p>
+    </div>
+
+    <div class="hero-head">
+      <h1 class="hero-h1">
+        <span class="h1-line h1-line-1">Software</span>
+        <span class="h1-line h1-line-2">that <span class="h1-serif serif">ships<span class="h1-dot">.</span></span></span>
+      </h1>
       <div class="hero-side">
-        <p class="hero-lede">SoSimTech helps startups and mid-size businesses launch great websites and intuitive mobile apps. Design, development, testing and SEO under one roof — <strong>you run the business, we handle the technology.</strong></p>
+        <p class="hero-lede">SoSimTech is the product studio behind <strong>Pixola</strong> and <strong>PDFchai</strong>. We design, build and ship web, mobile and AI software for startups and growing businesses — <strong>you run the business, we handle the technology.</strong></p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="#contact">Start a project
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a class="btn btn-ghostlight" href="#services">Explore services</a>
+          <a class="btn btn-dark" href="#contact">Start a project
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a class="btn btn-ghost-dark" href="#products">See what we ship</a>
         </div>
-        <dl class="hero-stats">
-          <div><dt>8</dt><dd>services<br />end to end</dd></div>
-          <div><dt>10</dt><dd>specialists<br />in-house</dd></div>
-          <div><dt>2</dt><dd>own products<br />shipped</dd></div>
-        </dl>
       </div>
     </div>
 
-    <figure class="hero-media">
-      <div class="hero-media-frame"><img src="assets/hero-team.jpg" alt="The SoSimTech team working together on laptops around a shared studio table" width="1400" height="934" fetchpriority="high" /></div>
-      <figcaption class="hero-media-bar">
-        <span class="hmb-label">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/></svg>
-          Inside the studio
-        </span>
-        <span class="hmb-text">Designers, engineers, QA and SEO — one team from first sketch to launch.</span>
-        <span class="hmb-products"><span>Also makers of</span><a href="products/pixola.html">Pixola</a><a href="products/pdfchai.html">PDFchai</a></span>
-      </figcaption>
-    </figure>
+    <div class="hero-gallery">
+      <figure class="tile-photo reveal">
+        <div class="tile-photo-in">
+          <img src="assets/hero-team.jpg" alt="The SoSimTech team working together on laptops around a shared studio table" width="1400" height="934" fetchpriority="high" />
+          <div class="spin-badge" aria-hidden="true">
+            <svg class="badge-ring" viewBox="0 0 120 120">
+              <defs><path id="badgeCircle" d="M60,60 m-45,0 a45,45 0 1,1 90,0 a45,45 0 1,1 -90,0"/></defs>
+              <text><textPath href="#badgeCircle" startOffset="0">PRODUCT STUDIO ✦ SOLUTIONS MADE SIMPLE ✦</textPath></text>
+            </svg>
+            <svg class="badge-pin" viewBox="0 0 160 235" aria-hidden="true"><use href="#pin"/></svg>
+          </div>
+        </div>
+        <figcaption class="tile-caption">
+          <span class="tc-chip"><svg viewBox="0 0 160 235" aria-hidden="true"><use href="#pin"/></svg>Inside the studio</span>
+          <span>Designers, engineers, QA &amp; SEO — one team from first sketch to launch.</span>
+        </figcaption>
+      </figure>
+
+      <div class="hero-tiles">
+        <a class="tile-product tile-pixola reveal" href="products/pixola.html" aria-label="Explore Pixola, our AI look gallery">
+          <span class="tp-top">
+            <span class="tp-icon"><img src="assets/products/pixola-icon.png" alt="" width="96" height="96" /></span>
+            <span class="tp-name">Pixola<small>AI look gallery</small></span>
+            <span class="tp-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </span>
+          <span class="tp-shots" aria-hidden="true">
+            <img class="tp-shot-a" src="assets/products/pixola-neon-muse.webp" alt="" width="960" height="1320" loading="lazy" />
+            <img class="tp-shot-b" src="assets/products/pixola-couture-cobalt.webp" alt="" width="480" height="710" loading="lazy" />
+          </span>
+          <span class="tp-line">Find the look, <em>keep the prompt.</em></span>
+        </a>
+
+        <a class="tile-product tile-pdfchai reveal" href="products/pdfchai.html" aria-label="Explore PDFchai, our on-device PDF generator">
+          <span class="tp-top">
+            <span class="tp-icon"><img src="assets/products/pdfchai-icon.png" alt="" width="96" height="96" /></span>
+            <span class="tp-name">PDFchai<small>On-device PDFs</small></span>
+            <span class="tp-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+          </span>
+          <span class="tp-paper" aria-hidden="true">
+            <b>Mehta &amp; Sons</b>
+            <i>GST TAX INVOICE</i>
+            <u></u><u></u><u></u>
+            <strong>₹14,455</strong>
+          </span>
+          <span class="tp-line">Invoices that never leave <em>your pocket.</em></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="proof">
+      <p class="proof-label mono">Trusted by teams at</p>
+      <div class="proof-logos">
+        <span class="logo-tile"><img src="assets/sumzeroLogo.641ddfff.svg" alt="SumZero" height="26" /></span>
+        <span class="logo-tile"><img src="assets/wattsLogo.69b4118a.png" alt="Watts Electronics" height="28" /></span>
+        <span class="logo-tile"><img src="assets/troposphereLogo.153d788a.png" alt="Troposphere" height="34" /></span>
+      </div>
+      <p class="proof-note">Startups, product teams &amp; growing businesses.</p>
+    </div>
   </div>
 </section>
 
-<!-- ================= CLIENT PROOF ================= -->
-<section class="proof" aria-label="Selected clients">
-  <div class="wrap proof-in">
-    <p class="proof-label">Trusted by teams at</p>
-    <div class="proof-logos">
-      <span class="logo-tile"><img src="assets/sumzeroLogo.641ddfff.svg" alt="SumZero" height="24" /></span>
-      <span class="logo-tile"><img src="assets/wattsLogo.69b4118a.png" alt="Watts Electronics" height="26" /></span>
-      <span class="logo-tile"><img src="assets/troposphereLogo.153d788a.png" alt="Troposphere" height="26" /></span>
+<!-- ================= MARQUEE ================= -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee">
+    <div class="marquee-track">
+      <div class="marquee-group">
+        <span>Web platforms</span><i>✦</i><span class="outline">Mobile apps</span><i>✦</i><span>AI products</span><i>✦</i><span class="outline">QA &amp; testing</span><i>✦</i><span>SEO</span><i>✦</i><span class="outline">Chrome extensions</span><i>✦</i><span>IoT</span><i>✦</i><span class="outline">Payroll systems</span><i>✦</i><span>Extended teams</span><i>✦</i>
+      </div>
+      <div class="marquee-group">
+        <span>Web platforms</span><i>✦</i><span class="outline">Mobile apps</span><i>✦</i><span>AI products</span><i>✦</i><span class="outline">QA &amp; testing</span><i>✦</i><span>SEO</span><i>✦</i><span class="outline">Chrome extensions</span><i>✦</i><span>IoT</span><i>✦</i><span class="outline">Payroll systems</span><i>✦</i><span>Extended teams</span><i>✦</i>
+      </div>
     </div>
-    <p class="proof-note">Startups, product teams and growing businesses.</p>
   </div>
-</section>
+</div>
 
 <!-- ================= PRODUCTS ================= -->
-<section class="products section" id="products">
+<section class="section products" id="products">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker" style="color:var(--gold)">Our products</p>
-      <h2>We don’t just build for clients. <span class="serif" style="color:var(--gold)">We ship.</span></h2>
-      <p>Pixola and PDFchai are SoSimTech products — designed, engineered and maintained by the same team that would build yours.</p>
+    <div class="sec-head split reveal">
+      <div>
+        <p class="kicker">01 — Our products</p>
+        <h2>We don’t just build for clients. <span class="serif">We ship.</span></h2>
+      </div>
+      <p>Pixola and PDFchai are SoSimTech products — designed, engineered and maintained by the same team that would build yours. Go on, poke around.</p>
     </div>
 
-    <article class="prod prod-pixola reveal">
-      <div>
-        <div class="prod-icon"><img src="assets/products/pixola-icon.png" alt="Pixola app icon" width="96" height="96" /></div>
-        <h3>Pixola — find the look, <span class="serif">keep the prompt.</span></h3>
-        <p>A curated gallery of AI-made images where every look comes with the exact prompt behind it. Compare the finished frame against where it started, then take the prompt to ChatGPT, Gemini, Grok or Perplexity.</p>
-        <ul class="prod-feats">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Curated editorial drops — small batches, one idea at a time</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Before / after compare slider on every look</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Favourites, ratings &amp; a creator program for prompt makers</li>
-        </ul>
-        <div class="prod-tags"><span>AI gallery</span><span>Prompt library</span><span>Android &amp; iOS</span><span>Free to browse</span></div>
-        <div class="prod-links">
-          <a class="btn btn-primary" href="products/pixola.html">Explore Pixola
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-          <a class="prod-visit" href="https://pixola.co/" target="_blank" rel="noopener">Visit pixola.co ↗</a>
-        </div>
-      </div>
-      <div class="collage" role="group" aria-label="Pixola looks: neon muse, cyberpunk pilot and cobalt muse">
-        <img class="big" src="assets/products/pixola-neon-muse.webp" alt="Pixola look — Neon Muse, portrait lit by a wall of cyan LED screens" width="960" height="1320" loading="lazy" />
-        <img class="sm1" src="assets/products/pixola-cyberpunk.webp" alt="Pixola look — Cyberpunk Pilot" width="480" height="640" loading="lazy" />
-        <img class="sm2" src="assets/products/pixola-couture-cobalt.webp" alt="Pixola look — Cobalt Muse" width="480" height="640" loading="lazy" />
-        <div class="prompt-card" aria-hidden="true">
-          <div class="pc-head"><span>The prompt</span><span>after a short video</span></div>
-          <p>“neon-lit portrait beside a glowing LED wall, cyan and magenta reflections, cinematic grain, shallow depth of field…”</p>
-        </div>
-      </div>
-    </article>
+    <div class="rooms">
+      <!-- PIXOLA -->
+      <article class="room room-pixola reveal" id="pixola">
+        <div class="room-grid">
+          <div class="room-copy">
+            <div class="r-top">
+              <span class="r-icon"><img src="assets/products/pixola-icon.png" alt="Pixola app icon" width="96" height="96" loading="lazy" /></span>
+              <span class="r-tag"><b>Pixola</b><span>AI look gallery · Own product</span></span>
+            </div>
+            <h3>Pixola — find the look, <span class="serif">keep the prompt.</span></h3>
+            <p class="r-desc">A curated gallery of AI-made images where every look comes with the exact prompt behind it. Compare the finished frame against where it started, then take the prompt to ChatGPT, Gemini, Grok or Perplexity.</p>
+            <ul class="r-feats">
+              <li><svg viewBox="0 0 160 235" aria-hidden="true"><use href="#pin"/></svg>Curated editorial drops — small batches, one idea at a time</li>
+              <li><svg viewBox="0 0 160 235" aria-hidden="true"><use href="#pin"/></svg>Before / after compare slider on every look</li>
+              <li><svg viewBox="0 0 160 235" aria-hidden="true"><use href="#pin"/></svg>Favourites, ratings &amp; a creator program for prompt makers</li>
+            </ul>
+            <div class="r-tags"><span>AI gallery</span><span>Prompt library</span><span>Android &amp; iOS</span><span>Free to browse</span></div>
+            <div class="r-links">
+              <a class="btn btn-light" href="products/pixola.html">Explore Pixola
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+              <a class="r-visit" href="https://pixola.co/" target="_blank" rel="noopener">Visit pixola.co ↗</a>
+            </div>
+          </div>
 
-    <article class="prod prod-pdfchai reveal">
-      <div>
-        <div class="prod-icon"><img src="assets/products/pdfchai-icon.png" alt="PDFchai app icon" width="96" height="96" /></div>
-        <h3>PDFchai — invoices that never leave your <span class="serif">pocket.</span></h3>
-        <p>A template-based PDF generator for invoices, quotations, receipts and shop paperwork. Pick a template, fill the form, share a professional PDF — everything is generated on the phone itself.</p>
-        <ul class="prod-feats">
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>100% on-device: no uploads, no accounts needed to make a bill</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Works offline at the counter — live totals, tax &amp; discounts</li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>GST invoices, quotations, receipts, cash memos &amp; more — custom templates on request</li>
-        </ul>
-        <div class="prod-tags"><span>On-device</span><span>Works offline</span><span>Android &amp; iOS</span><span>Free download</span></div>
-        <div class="prod-links">
-          <a class="btn btn-primary" href="products/pdfchai.html">Explore PDFchai
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
-          <a class="prod-visit" href="https://pdfchai.com/" target="_blank" rel="noopener">Visit pdfchai.com ↗</a>
+          <div class="room-visual">
+            <div class="look-compare" data-compare tabindex="0" role="slider" aria-label="Drag to compare two Pixola looks: Neon Muse and Cobalt Muse" aria-valuemin="6" aria-valuemax="94" aria-valuenow="54" style="--pos:54%">
+              <img class="lc-img lc-b" src="assets/products/pixola-couture-cobalt.webp" alt="Pixola look — Cobalt Muse in a tiered navy gown against golden-lit columns" width="480" height="710" loading="lazy" draggable="false" />
+              <span class="lc-frame lc-a" aria-hidden="true"><img class="lc-img" src="assets/products/pixola-neon-muse.webp" alt="" width="960" height="1320" loading="lazy" draggable="false" /></span>
+              <span class="lc-label lc-label-a">Neon Muse</span>
+              <span class="lc-label lc-label-b">Cobalt Muse</span>
+              <span class="lc-handle" aria-hidden="true"><span class="lc-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/></svg></span></span>
+              <span class="lc-hint">Drag to compare</span>
+            </div>
+            <div class="prompt-card">
+              <div class="pc-head"><span>The prompt</span><span class="pc-unlocked">Unlocked ✓</span></div>
+              <p class="pc-text" id="pixolaPrompt" data-full="neon-lit portrait beside a glowing LED wall, cyan and magenta reflections, cinematic grain, shallow depth of field">“neon-lit portrait beside a glowing LED wall, cyan and magenta reflections, cinematic grain, shallow depth of field…”</p>
+              <button class="copy-btn" type="button" data-copy="pixolaPrompt">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy prompt</span>
+              </button>
+            </div>
+          </div>
         </div>
-      </div>
-      <div class="invoice-stage" role="img" aria-label="PDFchai GST invoice preview: Mehta and Sons, three line items, grand total 14,455 rupees, generated on-device">
-        <div class="invoice-behind" aria-hidden="true"></div>
-        <div class="invoice-paper">
-          <span class="sheet-stamp">PRIVATE</span>
-          <p class="sheet-eyebrow">GST Tax Invoice · PDFchai</p>
-          <p class="sheet-co">Mehta &amp; Sons</p>
-          <p class="sheet-sub">GSTIN 27ABCDE1234F1Z5 · INV-2026-0042.pdf</p>
-          <table class="invoice-table">
-            <thead><tr><th scope="col">Item</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Total</th></tr></thead>
-            <tbody>
-              <tr><td>Brass diyas (dozen) · ₹180</td><td class="num">20</td><td class="num">₹3,600</td></tr>
-              <tr><td>Camphor 100g · ₹65</td><td class="num">50</td><td class="num">₹3,250</td></tr>
-              <tr><td>Puja thali set · ₹450</td><td class="num">12</td><td class="num">₹5,400</td></tr>
-            </tbody>
-          </table>
-          <div class="sheet-total"><span>Grand total · CGST 9% + SGST 9%</span><b>₹14,455</b></div>
-          <p class="invoice-foot">Drawn entirely on-device · Page 1 of 1</p>
+      </article>
+
+      <!-- PDFCHAI -->
+      <article class="room room-pdfchai reveal" id="pdfchai">
+        <div class="room-grid room-grid-flip">
+          <div class="room-visual">
+            <div class="invoice-demo" data-invoice-demo>
+              <div class="doc-tabs" role="group" aria-label="Preview document type">
+                <button class="doc-tab is-active" type="button" data-doc="invoice" aria-pressed="true">Invoice</button>
+                <button class="doc-tab" type="button" data-doc="quote" aria-pressed="false">Quotation</button>
+                <button class="doc-tab" type="button" data-doc="receipt" aria-pressed="false">Receipt</button>
+              </div>
+              <div class="invoice-stage" role="img" aria-label="PDFchai GST invoice preview: Mehta and Sons, three line items, grand total 14,455 rupees, generated on-device">
+                <div class="invoice-behind" aria-hidden="true"></div>
+                <div class="invoice-paper">
+                  <span class="sheet-stamp">PRIVATE</span>
+                  <p class="sheet-eyebrow" data-inv="eyebrow">GST Tax Invoice · PDFchai</p>
+                  <p class="sheet-co">Mehta &amp; Sons</p>
+                  <p class="sheet-sub" data-inv="sub">GSTIN 27ABCDE1234F1Z5 · INV-2026-0042.pdf</p>
+                  <table class="invoice-table">
+                    <thead><tr><th scope="col">Item</th><th scope="col" class="num">Qty</th><th scope="col" class="num">Total</th></tr></thead>
+                    <tbody data-inv="rows">
+                      <tr><td>Brass diyas (dozen) · ₹180</td><td class="num">20</td><td class="num">₹3,600</td></tr>
+                      <tr><td>Camphor 100g · ₹65</td><td class="num">50</td><td class="num">₹3,250</td></tr>
+                      <tr><td>Puja thali set · ₹450</td><td class="num">12</td><td class="num">₹5,400</td></tr>
+                    </tbody>
+                  </table>
+                  <div class="sheet-total"><span data-inv="totalLabel">Grand total · CGST 9% + SGST 9%</span><b data-inv="total">₹14,455</b></div>
+                  <p class="invoice-foot">Drawn entirely on-device · Page 1 of 1</p>
+                  <span class="gen-stamp" aria-hidden="true">Generated on-device ✓</span>
+                </div>
+                <span class="stage-chip chip-ondevice">100% on-device</span>
+                <span class="stage-chip chip-private">No uploads · No account</span>
+              </div>
+              <button class="try-btn" type="button" data-invoice-btn aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4.5 13.5H11L10 22l8.5-11.5H12L13 2z"/></svg>
+                <span class="try-label">Generate preview</span>
+              </button>
+            </div>
+          </div>
+          <div class="room-copy">
+            <div class="r-top">
+              <span class="r-icon"><img src="assets/products/pdfchai-icon.png" alt="PDFchai app icon" width="96" height="96" loading="lazy" /></span>
+              <span class="r-tag"><b>PDFchai</b><span>On-device PDF generator · Own product</span></span>
+            </div>
+            <h3>PDFchai — invoices that never leave your <span class="serif">pocket.</span></h3>
+            <p class="r-desc">A template-based PDF generator for invoices, quotations, receipts and shop paperwork. Pick a template, fill the form, share a professional PDF — everything is generated on the phone itself.</p>
+            <ul class="r-feats">
+              <li><svg viewBox="0 0 160 235" aria-hidden="true"><use href="#pin"/></svg>100% on-device: no uploads, no accounts needed to make a bill</li>
+              <li><svg viewBox="0 0 160 235" aria-hidden="true"><use href="#pin"/></svg>Works offline at the counter — live totals, tax &amp; discounts</li>
+              <li><svg viewBox="0 0 160 235" aria-hidden="true"><use href="#pin"/></svg>GST invoices, quotations, receipts, cash memos &amp; more — custom templates on request</li>
+            </ul>
+            <div class="r-tags"><span>On-device</span><span>Works offline</span><span>Android &amp; iOS</span><span>Free download</span></div>
+            <div class="r-links">
+              <a class="btn btn-light" href="products/pdfchai.html">Explore PDFchai
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+              <a class="r-visit" href="https://pdfchai.com/" target="_blank" rel="noopener">Visit pdfchai.com ↗</a>
+            </div>
+          </div>
         </div>
-      </div>
-    </article>
+      </article>
+    </div>
   </div>
 </section>
 
 <!-- ================= SERVICES ================= -->
-<section class="section" id="services">
+<section class="section services" id="services">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker">Services</p>
-      <h2>Everything your product needs, <span class="serif">under one roof.</span></h2>
-      <p>From the first sketch to the app-store listing — and the testing, SEO and payroll plumbing behind it.</p>
+    <div class="sec-head split reveal">
+      <div>
+        <p class="kicker">02 — Services</p>
+        <h2>Everything your product needs, <span class="serif">under one roof.</span></h2>
+      </div>
+      <p>From the first sketch to the app-store listing — and the testing, SEO and payroll plumbing behind it. Eight services, one team. <strong>Pick one and tell us about it.</strong></p>
     </div>
-    <div class="svc-list reveal">
-      <article class="svc">
-        <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
-        <h3>Web Development</h3>
-        <p>Fast, scalable websites and web platforms — designed and engineered end to end, delivered on time.</p>
-        <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </article>
-      <article class="svc">
-        <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></span>
-        <h3>Mobile Apps</h3>
-        <p>Native-quality iOS &amp; Android apps for phones, tablets and wearables — the same craft behind Pixola and PDFchai.</p>
-        <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </article>
-      <article class="svc">
-        <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-3.6 8-10V5l-8-3-8 3v7c0 6.4 8 10 8 10z"/><path d="M9 11.5l2 2 4-4.5"/></svg></span>
-        <h3>Testing &amp; QA</h3>
-        <p>Full-cycle testing for web, desktop and mobile — expert QA engineers on every project, no launch-day surprises.</p>
-        <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </article>
-      <article class="svc">
-        <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></span>
-        <h3>SEO &amp; Digital Marketing</h3>
-        <p>Sustainable, low-cost managed SEO from an in-house team — get found for the searches that actually buy.</p>
-        <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </article>
-      <article class="svc">
-        <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg></span>
-        <h3>Chrome Extensions</h3>
-        <p>Extensions for Chrome and every Chromium browser — built on current APIs, shipped to the Web Store.</p>
-        <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </article>
-      <article class="svc">
-        <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="10" y="10" width="4" height="4"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg></span>
-        <h3>Internet of Things</h3>
-        <p>Connected-device and wireless solutions engineered to fit a realistic budget — hardware-aware software.</p>
-        <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </article>
-      <article class="svc">
-        <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></svg></span>
-        <h3>Payroll Management</h3>
-        <p>Salaries, deductions, bonuses and payslips handled in one simple, automated system your team can trust.</p>
-        <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </article>
-      <article class="svc">
-        <span class="svc-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span>
-        <h3>Extended Team</h3>
-        <p>A dedicated development or testing team shaped to your roadmap — more flexibility, faster time to market.</p>
-        <span class="svc-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-      </article>
+
+    <div class="svc-rows reveal" data-stagger>
+      <a class="svc-row" href="#contact" data-service="Web development">
+        <span class="svc-num">01</span>
+        <h3 class="svc-title">Web Development</h3>
+        <p class="svc-desc">Fast, scalable websites and web platforms — designed and engineered end to end, delivered on time.</p>
+        <span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a class="svc-row" href="#contact" data-service="Mobile app development">
+        <span class="svc-num">02</span>
+        <h3 class="svc-title">Mobile Apps</h3>
+        <p class="svc-desc">Native-quality iOS &amp; Android apps for phones, tablets and wearables — the same craft behind Pixola and PDFchai.</p>
+        <span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a class="svc-row" href="#contact" data-service="Testing & QA">
+        <span class="svc-num">03</span>
+        <h3 class="svc-title">Testing &amp; QA</h3>
+        <p class="svc-desc">Full-cycle testing for web, desktop and mobile — expert QA engineers on every project, no launch-day surprises.</p>
+        <span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a class="svc-row" href="#contact" data-service="SEO / digital marketing">
+        <span class="svc-num">04</span>
+        <h3 class="svc-title">SEO &amp; Digital Marketing</h3>
+        <p class="svc-desc">Sustainable, low-cost managed SEO from an in-house team — get found for the searches that actually buy.</p>
+        <span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a class="svc-row" href="#contact" data-service="Chrome extension">
+        <span class="svc-num">05</span>
+        <h3 class="svc-title">Chrome Extensions</h3>
+        <p class="svc-desc">Extensions for Chrome and every Chromium browser — built on current APIs, shipped to the Web Store.</p>
+        <span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a class="svc-row" href="#contact" data-service="IoT / wireless solution">
+        <span class="svc-num">06</span>
+        <h3 class="svc-title">Internet of Things</h3>
+        <p class="svc-desc">Connected-device and wireless solutions engineered to fit a realistic budget — hardware-aware software.</p>
+        <span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a class="svc-row" href="#contact" data-service="Payroll system">
+        <span class="svc-num">07</span>
+        <h3 class="svc-title">Payroll Management</h3>
+        <p class="svc-desc">Salaries, deductions, bonuses and payslips handled in one simple, automated system your team can trust.</p>
+        <span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </a>
+      <a class="svc-row" href="#contact" data-service="Extended / dedicated team">
+        <span class="svc-num">08</span>
+        <h3 class="svc-title">Extended Team</h3>
+        <p class="svc-desc">A dedicated development or testing team shaped to your roadmap — more flexibility, faster time to market.</p>
+        <span class="svc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg></span>
+      </a>
     </div>
-    <div class="svc-note reveal">
-      <div><b>Have something else in mind?</b><p>If it runs on a phone, in a browser, or talks to a device — chances are we’ve built it before. Tell us what you’re picturing.</p></div>
-      <a class="btn btn-primary" href="#contact">Talk to us
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+
+    <div class="svc-cta reveal">
+      <div>
+        <b>Have something else in mind?</b>
+        <p>If it runs on a phone, in a browser, or talks to a device — chances are we’ve built it before. Tell us what you’re picturing.</p>
+      </div>
+      <a class="btn btn-light" href="#contact">Talk to us
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
     </div>
   </div>
 </section>
 
 <!-- ================= PROCESS ================= -->
-<section class="section process" style="padding-top:84px;padding-bottom:84px">
+<section class="process" aria-labelledby="processTitle">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker">How we work</p>
-      <h2>Idea to launch, <span class="serif">without the drama.</span></h2>
+    <p class="kicker reveal">03 — How we work</p>
+    <div class="process-head reveal">
+      <h2 id="processTitle">Idea to launch, <span class="serif">without the drama.</span></h2>
+      <p class="process-note">Honest timelines · No surprises</p>
     </div>
-    <div class="steps reveal">
-      <div class="step"><h3>1 · Listen &amp; scope</h3><p>We learn your business, your users and your constraints — then scope a plan with honest timelines.</p></div>
-      <div class="step"><h3>2 · Design &amp; build</h3><p>Interfaces people understand on first tap, engineered on the same stack behind Pixola and PDFchai.</p></div>
-      <div class="step"><h3>3 · Test like users</h3><p>Our QA team runs every flow the way your customers will — including the awkward edge cases.</p></div>
-      <div class="step"><h3>4 · Launch &amp; grow</h3><p>We ship, monitor and keep improving — SEO, updates and support long after day one.</p></div>
-    </div>
+    <ol class="steps reveal" data-stagger>
+      <li class="step">
+        <span class="step-num">01</span>
+        <h3>Listen &amp; scope</h3>
+        <p>We learn your business, your users and your constraints — then scope a plan with honest timelines.</p>
+      </li>
+      <li class="step">
+        <span class="step-num">02</span>
+        <h3>Design &amp; build</h3>
+        <p>Interfaces people understand on first tap, engineered on the same stack behind Pixola and PDFchai.</p>
+      </li>
+      <li class="step">
+        <span class="step-num">03</span>
+        <h3>Test like users</h3>
+        <p>Our QA team runs every flow the way your customers will — including the awkward edge cases.</p>
+      </li>
+      <li class="step">
+        <span class="step-num">04</span>
+        <h3>Launch &amp; grow</h3>
+        <p>We ship, monitor and keep improving — SEO, updates and support long after day one.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
-<!-- ================= CAPABILITY TICKER ================= -->
-<section class="ticker" aria-hidden="true">
-  <div class="ticker-track"><div class="ticker-group"><span>Web platforms</span><i>✦</i><span>Mobile apps</span><i>✦</i><span>UI &amp; UX</span><i>✦</i><span>QA &amp; testing</span><i>✦</i><span>SEO</span><i>✦</i><span>Chrome extensions</span><i>✦</i><span>IoT</span><i>✦</i><span>Payroll systems</span><i>✦</i><span>Extended teams</span><i>✦</i></div><div class="ticker-group"><span>Web platforms</span><i>✦</i><span>Mobile apps</span><i>✦</i><span>UI &amp; UX</span><i>✦</i><span>QA &amp; testing</span><i>✦</i><span>SEO</span><i>✦</i><span>Chrome extensions</span><i>✦</i><span>IoT</span><i>✦</i><span>Payroll systems</span><i>✦</i><span>Extended teams</span><i>✦</i></div></div>
-</section>
-
 <!-- ================= STUDIO ================= -->
-<section class="section" id="studio">
-  <div class="wrap studio-grid">
-    <div class="studio-img reveal">
-      <img src="assets/story.b10bc3f4.b10bc3f4.svg" alt="Illustration of SoSimTech building web and mobile apps for startups and businesses" loading="lazy" decoded="async" />
-      <div class="studio-badge"><b>Product studio, not an agency desk</b><span>Makers of Pixola and PDFchai — our own apps run on the same discipline.</span></div>
+<section class="section studio" id="studio">
+  <div class="wrap">
+    <p class="kicker reveal">04 — The studio</p>
+    <h2 class="studio-statement reveal">You run the business.<br /><span class="serif">We handle the technology.</span></h2>
+    <div class="studio-grid">
+      <div class="studio-copy reveal">
+        <h3>Small team. <span class="serif">Shipped products.</span> Serious craft.</h3>
+        <p>SoSimTech helps startups and mid-size businesses reach their full potential with great websites and intuitive mobile apps. We cover every phase — design, development, testing and growth — so you can focus on your business while we handle the technology.</p>
+        <p>And we practise what we pitch: Pixola and PDFchai weren’t client briefs, they’re our own products, live in people’s pockets today.</p>
+        <ul class="check-list">
+          <li><svg viewBox="0 0 160 235" aria-hidden="true"><use href="#pin"/></svg>One team from idea to app-store listing — no hand-offs lost in translation</li>
+          <li><svg viewBox="0 0 160 235" aria-hidden="true"><use href="#pin"/></svg>Advisors with deep experience in engineering, product strategy and market readiness</li>
+          <li><svg viewBox="0 0 160 235" aria-hidden="true"><use href="#pin"/></svg>Startups &amp; MVPs welcome — as well as full-scale platforms</li>
+        </ul>
+      </div>
+      <div class="studio-visual reveal">
+        <div class="studio-photo">
+          <img src="assets/hero-team.jpg" alt="The SoSimTech team collaborating around a shared studio table" width="1400" height="934" loading="lazy" decoding="async" />
+          <div class="studio-sticker"><b>Product studio,<br />not an agency desk</b><span>Makers of Pixola &amp; PDFchai</span></div>
+          <div class="studio-chip"><svg viewBox="0 0 160 235" aria-hidden="true"><use href="#pin"/></svg>Ideas in, products out</div>
+        </div>
+      </div>
     </div>
-    <div class="studio-copy reveal">
-      <p class="kicker">The studio</p>
-      <h2>Small team. <span class="serif">Shipped products.</span> Serious craft.</h2>
-      <p>SoSimTech helps startups and mid-size businesses reach their full potential with great websites and intuitive mobile apps. We cover every phase — design, development, testing and growth — so you can focus on your business while we handle the technology.</p>
-      <p>And we practise what we pitch: Pixola and PDFchai weren’t client briefs, they’re our own products, live in people’s pockets today.</p>
-      <ul class="studio-points">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>One team from idea to app-store listing — no hand-offs lost in translation</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Advisors with deep experience in engineering, product strategy and market readiness</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Startups &amp; MVPs welcome — as well as full-scale platforms</li>
-      </ul>
-    </div>
+    <dl class="stats reveal">
+      <div><dt data-count="8">8</dt><dd>services<br />end to end</dd></div>
+      <div><dt data-count="10">10</dt><dd>specialists<br />in-house</dd></div>
+      <div><dt data-count="2">2</dt><dd>own products<br />shipped</dd></div>
+      <div><dt>0</dt><dd>hand-offs between<br />design, build &amp; QA</dd></div>
+    </dl>
   </div>
 </section>
 
 <!-- ================= TEAM ================= -->
 <section class="section team" id="team">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker">Team</p>
-      <h2>The people behind <span class="serif">the products.</span></h2>
-      <p>Engineers, QA, project management and SEO — every skill needed to take your next product live.</p>
+    <div class="sec-head split reveal">
+      <div>
+        <p class="kicker">05 — Team</p>
+        <h2>The people behind <span class="serif">the products.</span></h2>
+      </div>
+      <p>Engineers, QA, project management and SEO — every skill needed to take your next product live. No account managers, no hand-offs.</p>
     </div>
-    <div class="team-grid reveal">
-      <figure class="member"><img src="assets/vaibhav.jpeg" alt="Portrait of Vaibhav Soni, Founder of SoSimTech" loading="lazy" decoding="async" /><figcaption><h3>Vaibhav Soni</h3><p>Founder</p></figcaption></figure>
-      <figure class="member"><img src="assets/nikhilSen.1a1aa659.e92851e5.jpg" alt="Portrait of Nikhil Sen, Project Manager at SoSimTech" loading="lazy" decoding="async" /><figcaption><h3>Nikhil Sen</h3><p>Project Manager</p></figcaption></figure>
-      <figure class="member"><img src="assets/mahesh-sunkanapally.jpg" alt="Portrait of Mahesh Sunkanapally, Software Engineer at SoSimTech" loading="lazy" decoding="async" /><figcaption><h3>Mahesh Sunkanapally</h3><p>Software Engineer</p></figcaption></figure>
-      <figure class="member"><img src="assets/sajan.c7ab52e2.43a9f7d9.jpg" alt="Portrait of Sajan Kumar, Software Engineer at SoSimTech" loading="lazy" decoding="async" /><figcaption><h3>Sajan Kumar</h3><p>Software Engineer</p></figcaption></figure>
-      <figure class="member"><img src="assets/rahulK.3a4b90d1.3a4b90d1.jpg" alt="Portrait of Rahul Kumar, Software Engineer at SoSimTech" loading="lazy" decoding="async" /><figcaption><h3>Rahul Kumar</h3><p>Software Engineer</p></figcaption></figure>
-      <figure class="member"><img src="assets/den.jpg" alt="Portrait of Md Danish, Assistant Software Engineer at SoSimTech" loading="lazy" decoding="async" /><figcaption><h3>Md Danish</h3><p>Assistant Software Engineer</p></figcaption></figure>
-      <figure class="member"><img src="assets/satyamTibole.9aa68cfb.png" alt="Portrait of Satyam Tibole, QA Engineer at SoSimTech" loading="lazy" decoding="async" /><figcaption><h3>Satyam Tibole</h3><p>QA Engineer</p></figcaption></figure>
-      <figure class="member"><img src="assets/vivekMahobia.jpg" alt="Portrait of Vivek Mahobia, SEO Executive Manager at SoSimTech" loading="lazy" decoding="async" /><figcaption><h3>Vivek Mahobia</h3><p>SEO Executive Manager</p></figcaption></figure>
+
+    <div class="team-grid reveal" data-stagger>
+      <figure class="member"><div class="member-photo"><img src="assets/vaibhav.jpeg" alt="Portrait of Vaibhav Soni, Founder of SoSimTech" loading="lazy" decoding="async" width="600" height="600" /><span class="member-id">01</span></div><figcaption><h3>Vaibhav Soni</h3><p>Founder</p></figcaption></figure>
+      <figure class="member"><div class="member-photo"><img src="assets/nikhilSen.1a1aa659.e92851e5.jpg" alt="Portrait of Nikhil Sen, Project Manager at SoSimTech" loading="lazy" decoding="async" width="571" height="571" /><span class="member-id">02</span></div><figcaption><h3>Nikhil Sen</h3><p>Project Manager</p></figcaption></figure>
+      <figure class="member"><div class="member-photo"><img src="assets/mahesh-sunkanapally.jpg" alt="Portrait of Mahesh Sunkanapally, Software Engineer at SoSimTech" loading="lazy" decoding="async" width="389" height="500" /><span class="member-id">03</span></div><figcaption><h3>Mahesh Sunkanapally</h3><p>Software Engineer</p></figcaption></figure>
+      <figure class="member"><div class="member-photo"><img src="assets/sajan.c7ab52e2.43a9f7d9.jpg" alt="Portrait of Sajan Kumar, Software Engineer at SoSimTech" loading="lazy" decoding="async" width="540" height="540" /><span class="member-id">04</span></div><figcaption><h3>Sajan Kumar</h3><p>Software Engineer</p></figcaption></figure>
+      <figure class="member"><div class="member-photo"><img src="assets/rahulK.3a4b90d1.3a4b90d1.jpg" alt="Portrait of Rahul Kumar, Software Engineer at SoSimTech" loading="lazy" decoding="async" width="420" height="420" /><span class="member-id">05</span></div><figcaption><h3>Rahul Kumar</h3><p>Software Engineer</p></figcaption></figure>
+      <figure class="member"><div class="member-photo"><img src="assets/den.jpg" alt="Portrait of Md Danish, Assistant Software Engineer at SoSimTech" loading="lazy" decoding="async" width="800" height="800" /><span class="member-id">06</span></div><figcaption><h3>Md Danish</h3><p>Assistant Software Engineer</p></figcaption></figure>
+      <figure class="member"><div class="member-photo"><img src="assets/satyamTibole.9aa68cfb.png" alt="Portrait of Satyam Tibole, QA Engineer at SoSimTech" loading="lazy" decoding="async" width="511" height="511" /><span class="member-id">07</span></div><figcaption><h3>Satyam Tibole</h3><p>QA Engineer</p></figcaption></figure>
+      <figure class="member"><div class="member-photo"><img src="assets/vivekMahobia.jpg" alt="Portrait of Vivek Mahobia, SEO Executive Manager at SoSimTech" loading="lazy" decoding="async" width="400" height="400" /><span class="member-id">08</span></div><figcaption><h3>Vivek Mahobia</h3><p>SEO Executive Manager</p></figcaption></figure>
     </div>
-    <div class="advisors reveal">
-      <div class="advisor"><img src="assets/ronak.jpeg" alt="Portrait of Kumar Ronak, Advisor at SoSimTech" loading="lazy" decoding="async" /><div><h3>Kumar Ronak</h3><p>Advisor · VP Technology, fintech leader — built &amp; scaled startups</p></div></div>
-      <div class="advisor"><img src="assets/sourav.jpeg" alt="Portrait of Sourav Ray, Advisor at SoSimTech" loading="lazy" decoding="async" /><div><h3>Sourav Ray</h3><p>Advisor · Developer, architect &amp; fractional CTO</p></div></div>
+
+    <div class="advisors reveal" data-stagger>
+      <div class="advisor">
+        <img src="assets/ronak.jpeg" alt="Portrait of Kumar Ronak, Advisor at SoSimTech" loading="lazy" decoding="async" width="800" height="800" />
+        <div><span class="adv-tag">Advisor</span><h3>Kumar Ronak</h3><p>VP Technology, fintech leader — built &amp; scaled startups</p></div>
+      </div>
+      <div class="advisor">
+        <img src="assets/sourav.jpeg" alt="Portrait of Sourav Ray, Advisor at SoSimTech" loading="lazy" decoding="async" width="614" height="614" />
+        <div><span class="adv-tag">Advisor</span><h3>Sourav Ray</h3><p>Developer, architect &amp; fractional CTO</p></div>
+      </div>
+      <a class="advisor advisor-hire" href="https://www.linkedin.com/company/sosimtechsolutions/jobs" target="_blank" rel="noopener">
+        <span class="adv-tag">We’re hiring</span>
+        <h3>This could be you.</h3>
+        <p>Good people, interesting problems. See open roles on LinkedIn ↗</p>
+      </a>
     </div>
   </div>
 </section>
 
 <!-- ================= FAQ ================= -->
-<section class="section" id="faq">
-  <div class="wrap">
-    <div class="sec-head reveal">
-      <p class="kicker">FAQ</p>
+<section class="section faq-section" id="faq">
+  <div class="wrap faq-grid">
+    <div class="faq-aside reveal">
+      <p class="kicker">06 — FAQ</p>
       <h2>Quick answers, <span class="serif">no jargon.</span></h2>
+      <p>Everything people usually ask before the first call. Anything else? We’re one message away.</p>
+      <a class="faq-card" href="https://wa.me/918955155073" target="_blank" rel="noopener">
+        <b>Still curious? Message us →</b>
+        <span>WhatsApp · +91 89551 55073 — fastest reply</span>
+      </a>
     </div>
     <div class="faq-list reveal">
       <details class="faq" open>
-        <summary>What products does SoSimTech build?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <summary>What products does SoSimTech build?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
         <div class="faq-body"><p>Two of our own, live today: <strong>Pixola</strong> (pixola.co) — a curated gallery of AI-made images with the exact prompt behind every look — and <strong>PDFchai</strong> (pdfchai.com) — an on-device PDF generator for invoices and shop paperwork where nothing you type leaves your phone.</p></div>
       </details>
       <details class="faq">
-        <summary>What services does SoSimTech provide?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <summary>What services does SoSimTech provide?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
         <div class="faq-body"><p>Web development, mobile app development, software testing &amp; QA, SEO / digital marketing, Chrome extension development, IoT &amp; wireless solutions, payroll management systems, and dedicated extended development teams.</p></div>
       </details>
       <details class="faq">
-        <summary>Does SoSimTech work with startups and MVPs?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <summary>Does SoSimTech work with startups and MVPs?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
         <div class="faq-body"><p>Yes — that’s our favourite kind of project. We help startups and mid-size businesses build MVPs and full web platforms, or plug in a dedicated team, so you can focus on your core business while we handle the technology.</p></div>
       </details>
       <details class="faq">
-        <summary>Can you build something like Pixola or PDFchai for us?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <summary>Can you build something like Pixola or PDFchai for us?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
         <div class="faq-body"><p>Absolutely — those apps are our reference builds. An AI gallery with a prompt library, an offline document generator, a marketplace, a dashboard: if it’s software, send us a rough idea and we’ll tell you honestly how we’d build it.</p></div>
       </details>
       <details class="faq">
-        <summary>Who founded SoSimTech?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <summary>Who founded SoSimTech?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
         <div class="faq-body"><p>Vaibhav Soni. The team brings together project managers, software engineers, QA engineers and SEO specialists, backed by advisors with deep experience in software engineering, product strategy and market readiness.</p></div>
       </details>
       <details class="faq">
-        <summary>How quickly will you reply?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary>
+        <summary>How quickly will you reply?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></summary>
         <div class="faq-body"><p>Within a few hours. Use the form below, email <a href="mailto:admin@sosimtech.com">admin@sosimtech.com</a>, or message us on WhatsApp — whatever’s easiest.</p></div>
       </details>
     </div>
@@ -391,60 +559,68 @@
 </section>
 
 <!-- ================= CONTACT ================= -->
-<section class="section contact" id="contact">
-  <div class="wrap contact-grid">
-    <div class="contact-copy reveal">
-      <p class="kicker" style="color:var(--gold)">Contact</p>
-      <h2>Let’s build your <span class="serif" style="color:var(--gold)">next thing.</span></h2>
-      <p>Tell us about the app, the website, or the half-formed idea. We’ll reply within a few hours with honest next steps — no obligation.</p>
-      <div class="contact-ways">
-        <a class="way" href="https://wa.me/918955155073" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-          <span><b>Chat on WhatsApp</b><span>+91 89551 55073 · fastest reply</span></span>
-        </a>
-        <a class="way" href="mailto:admin@sosimtech.com">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M22 7l-10 6L2 7"/></svg>
-          <span><b>admin@sosimtech.com</b><span>For briefs, quotes &amp; everything else</span></span>
-        </a>
-        <a class="way" href="https://www.linkedin.com/company/sosimtechsolutions/jobs" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
-          <span><b>Careers</b><span>See open roles on LinkedIn</span></span>
-        </a>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="contact-panel reveal">
+      <div class="contact-copy">
+        <p class="kicker">07 — Contact</p>
+        <h2>Got an idea? <span class="serif">Let’s ship it.</span></h2>
+        <p>Tell us about the app, the website, or the half-formed idea. We’ll reply within a few hours with honest next steps — no obligation.</p>
+        <div class="ways">
+          <a class="way" href="https://wa.me/918955155073" target="_blank" rel="noopener">
+            <span class="way-ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
+            <span class="way-txt"><b>Chat on WhatsApp</b><span>+91 89551 55073 · fastest reply</span></span>
+          </a>
+          <a class="way" href="mailto:admin@sosimtech.com">
+            <span class="way-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2.5"/><path d="M22 7l-10 6L2 7"/></svg></span>
+            <span class="way-txt"><b>admin@sosimtech.com</b><span>For briefs, quotes &amp; everything else</span></span>
+          </a>
+          <a class="way" href="https://www.linkedin.com/company/sosimtechsolutions/jobs" target="_blank" rel="noopener">
+            <span class="way-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg></span>
+            <span class="way-txt"><b>Careers</b><span>See open roles on LinkedIn</span></span>
+          </a>
+        </div>
+        <div class="socials">
+          <a class="social-pill" href="https://www.linkedin.com/company/sosimtechsolutions" target="_blank" rel="noopener" aria-label="SoSimTech on LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+            LinkedIn</a>
+          <a class="social-pill" href="https://www.instagram.com/sosimtech/" target="_blank" rel="noopener" aria-label="SoSimTech on Instagram">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>
+            Instagram</a>
+        </div>
       </div>
-      <div class="socials">
-        <a href="https://www.linkedin.com/company/sosimtechsolutions" target="_blank" rel="noopener" aria-label="SoSimTech on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-        <a href="https://www.instagram.com/sosimtech/" target="_blank" rel="noopener" aria-label="SoSimTech on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
-      </div>
+
+      <form class="form-card" action="https://formsubmit.co/admin@sosimtech.com" method="POST">
+        <h3>Send an enquiry</h3>
+        <p>Four fields, two minutes. We reply within a few hours.</p>
+        <input type="hidden" name="_subject" value="New enquiry from sosimtech.com" />
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <div class="f-row">
+          <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" placeholder="Ada Lovelace" required /></div>
+          <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" placeholder="ada@company.com" required /></div>
+        </div>
+        <div class="field">
+          <label for="service">What do you need?</label>
+          <select id="service" name="service" required>
+            <option value="" disabled selected>Choose one…</option>
+            <option value="Web development">Web development</option>
+            <option value="Mobile app development">Mobile app development</option>
+            <option value="Testing & QA">Testing &amp; QA</option>
+            <option value="SEO / digital marketing">SEO / digital marketing</option>
+            <option value="Chrome extension">Chrome extension</option>
+            <option value="IoT / wireless solution">IoT / wireless solution</option>
+            <option value="Payroll system">Payroll system</option>
+            <option value="Extended / dedicated team">Extended / dedicated team</option>
+            <option value="An app like Pixola or PDFchai">An app like Pixola or PDFchai</option>
+            <option value="Something else">Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="message">About your project</label><textarea id="message" name="message" placeholder="What are you building, who is it for, and when do you need it?" required></textarea></div>
+        <button class="btn btn-dark" type="submit">Send enquiry
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+        <p class="form-note">Prefer to talk? WhatsApp us at +91 89551 55073.</p>
+      </form>
     </div>
-    <form class="form-card reveal" action="https://formsubmit.co/admin@sosimtech.com" method="POST">
-      <h3>Send an enquiry</h3>
-      <p>Four fields, two minutes. We reply within a few hours.</p>
-      <input type="hidden" name="_subject" value="New enquiry from sosimtech.com" />
-      <div class="f-row">
-        <div class="field"><label for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" required /></div>
-        <div class="field"><label for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required /></div>
-      </div>
-      <div class="field">
-        <label for="service">What do you need?</label>
-        <select id="service" name="service" required>
-          <option value="" disabled selected>Choose one…</option>
-          <option>Web development</option>
-          <option>Mobile app development</option>
-          <option>Testing &amp; QA</option>
-          <option>SEO / digital marketing</option>
-          <option>Chrome extension</option>
-          <option>IoT / wireless solution</option>
-          <option>Payroll system</option>
-          <option>Extended / dedicated team</option>
-          <option>An app like Pixola or PDFchai</option>
-          <option>Something else</option>
-        </select>
-      </div>
-      <div class="field"><label for="message">About your project</label><textarea id="message" name="message" placeholder="What are you building, who is it for, and when do you need it?" required></textarea></div>
-      <button class="btn btn-primary" type="submit" style="width:100%;justify-content:center">Send enquiry
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
-      <p class="form-note">Prefer to talk? WhatsApp us at +91 89551 55073.</p>
-    </form>
   </div>
 </section>
 </main>
@@ -453,7 +629,7 @@
   <div class="wrap">
     <div class="foot-grid">
       <div>
-        <a class="brand" href="#home" aria-label="SoSimTech home"><img alt="SoSimTech" src="assets/sosimtech_logo_white.d8e6c3cf.d8e6c3cf.svg" /></a>
+        <a class="brand" href="#home" aria-label="SoSimTech home"><img alt="SoSimTech" src="assets/sosimtech_logo_white.d8e6c3cf.d8e6c3cf.svg" width="973" height="235" /></a>
         <p class="foot-blurb">A software studio shipping its own products — Pixola &amp; PDFchai — and building custom software for startups and businesses worldwide.</p>
       </div>
       <nav aria-label="Products">
@@ -486,13 +662,19 @@
     </div>
     <div class="foot-bottom">
       <p>© <span id="year">2026</span> SoSimTech · Sosimtech Solutions. All rights reserved.</p>
-      <div class="socials">
-        <a href="https://www.linkedin.com/company/sosimtechsolutions" target="_blank" rel="noopener" aria-label="SoSimTech on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
-        <a href="https://www.instagram.com/sosimtech/" target="_blank" rel="noopener" aria-label="SoSimTech on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+      <p class="foot-tag">Solutions made simple.</p>
+      <div class="foot-socials">
+        <a href="https://www.linkedin.com/company/sosimtechsolutions" target="_blank" rel="noopener" aria-label="SoSimTech on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a>
+        <a href="https://www.instagram.com/sosimtech/" target="_blank" rel="noopener" aria-label="SoSimTech on Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg></a>
+        <a class="to-top" href="#home">Back to top ↑</a>
       </div>
     </div>
   </div>
 </footer>
+<button class="to-top-fab" id="toTop" type="button" aria-label="Back to top">
+  <svg class="fab-ring" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><circle class="fab-prog" cx="24" cy="24" r="21" pathLength="100"/></svg>
+  <svg class="fab-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+</button>
 <script src="main.js"></script>
 </body>
 </html>
