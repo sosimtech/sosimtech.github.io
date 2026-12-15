@@ -48,6 +48,7 @@
       toTop.classList.toggle("show", y > 720);
       if (fabProg) fabProg.style.strokeDashoffset = String(100 - p * 100);
     }
+    if (spySections && spySections.length) updateSpy();
     if (badge && !reduced && y < 1100) {
       badge.style.setProperty("--badge-y", (clamp(y, 0, 700) * 0.055).toFixed(1) + "px");
     }
@@ -119,22 +120,31 @@
   var yearEl = document.getElementById("year");
   if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
-  // ---------- Scroll-spy ----------
+  // ---------- Scroll-spy (scroll-position based) ----------
+  // Highlights the nav link for the section at ~35% of the viewport, and clears
+  // the highlight on the hero / sections without a nav link (tagline, process, contact).
   var spyLinks = document.querySelectorAll('.nav-links a[href^="#"]:not(.nav-cta)');
-  if (spyLinks.length && "IntersectionObserver" in window) {
-    var byId = {};
-    spyLinks.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        spyLinks.forEach(function (a) { a.classList.remove("active"); a.removeAttribute("aria-current"); });
-        var link = byId[entry.target.id];
-        if (link) { link.classList.add("active"); link.setAttribute("aria-current", "true"); }
-      });
-    }, { rootMargin: "-38% 0px -55% 0px" });
-    Object.keys(byId).forEach(function (id) {
-      var section = document.getElementById(id);
-      if (section) spy.observe(section);
+  var spySections = Array.prototype.slice.call(document.querySelectorAll("main > section"));
+  var spyMap = {};
+  if (spyLinks.length) {
+    spyLinks.forEach(function (a) { spyMap[a.getAttribute("href").slice(1)] = a; });
+    updateSpy();
+  }
+  function updateSpy() {
+    if (!spyLinks.length) return;
+    var marker = (window.scrollY || 0) + window.innerHeight * 0.35;
+    var currentId = "";
+    for (var i = 0; i < spySections.length; i++) {
+      var section = spySections[i];
+      var top = section.getBoundingClientRect().top + (window.scrollY || 0);
+      if (top <= marker) currentId = section.id || ""; else break;
+    }
+    var active = spyMap[currentId] || null;
+    Array.prototype.forEach.call(spyLinks, function (a) {
+      var on = a === active;
+      a.classList.toggle("active", on);
+      if (on) a.setAttribute("aria-current", "true");
+      else a.removeAttribute("aria-current");
     });
   }
 
