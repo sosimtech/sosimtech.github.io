@@ -24,8 +24,8 @@ font requests.
   up) + scroll progress, full-screen mobile menu, scroll-spy, count-up stats, Pixola look comparer
   (drag / touch / keyboard + one-time teaser sweep), copy-prompt button, PDFchai doc-type tabs
   (invoice / quotation / receipt) + "generate preview" stamp, service row → contact form prefill,
-  FAQ accordion, staggered reveals, magnetic buttons, pointer spotlight & subtle 3D tilt on cards,
-  hero badge parallax and a back-to-top button with a scroll-progress ring. All effects are
+  FAQ accordion, staggered reveals, word-by-word tagline reveal, magnetic buttons, pointer spotlight
+  & subtle 3D tilt on cards, hero badge parallax and a back-to-top button with a scroll-progress ring. All effects are
   pointer/reduced-motion aware; no-JS visitors get the full page.
 - `404.html` — branded not-found page (GitHub Pages serves it automatically).
 - `assets/` — brand logo, team photos, client logos, OG card, self-hosted fonts.

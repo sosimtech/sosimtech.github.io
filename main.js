@@ -18,6 +18,7 @@
   var toTop = document.getElementById("toTop");
   var fabProg = toTop ? toTop.querySelector(".fab-prog") : null;
   var badge = document.querySelector(".spin-badge");
+  var roomVisuals = Array.prototype.slice.call(document.querySelectorAll(".room-visual"));
 
   // ---------- Scroll frame: nav state, progress bar, FAB ring, badge parallax ----------
   var ticking = false;
@@ -49,6 +50,17 @@
     }
     if (badge && !reduced && y < 1100) {
       badge.style.setProperty("--badge-y", (clamp(y, 0, 700) * 0.055).toFixed(1) + "px");
+    }
+    if (roomVisuals.length && !reduced && window.innerWidth > 1120) {
+      var vh = window.innerHeight;
+      for (var i = 0; i < roomVisuals.length; i++) {
+        var el = roomVisuals[i];
+        var rect = el.getBoundingClientRect();
+        if (rect.bottom > -80 && rect.top < vh + 80) {
+          var shift = ((rect.top + rect.height / 2) - vh / 2) * -0.035;
+          el.style.setProperty("--room-shift", clamp(shift, -14, 14).toFixed(1) + "px");
+        }
+      }
     }
     lastY = y;
   }
@@ -511,6 +523,36 @@
         scene.style.removeProperty("--py");
       });
     });
+  }
+
+  // ---------- Tagline reveal: words warm from muted to full colour, one by one ----------
+  var tagline = document.querySelector("[data-words]");
+  if (tagline) {
+    var tagWords = tagline.textContent.trim().split(/\s+/);
+    tagline.setAttribute("aria-label", tagWords.join(" "));
+    tagline.textContent = "";
+    tagWords.forEach(function (word, i) {
+      var span = document.createElement("span");
+      span.className = "w";
+      span.setAttribute("aria-hidden", "true");
+      span.textContent = word;
+      if (!reduced) span.style.transitionDelay = Math.min(i * 40, 720) + "ms";
+      tagline.appendChild(span);
+      tagline.appendChild(document.createTextNode(" "));
+    });
+    if (reduced || !("IntersectionObserver" in window)) {
+      tagline.classList.add("in");
+    } else {
+      var tagIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            tagline.classList.add("in");
+            tagIO.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.35 });
+      tagIO.observe(tagline);
+    }
   }
 
   // ---------- Stagger indices for [data-stagger] reveal containers ----------
