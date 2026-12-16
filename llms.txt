@@ -1,67 +1,73 @@
 # SoSimTech
 
-> SoSimTech (Sosimtech Solutions) is a software studio that ships its own products — Pixola and PDFchai — and builds custom web, mobile and AI software for startups and growing businesses of every size. Design, development, testing, SEO and dedicated teams under one roof. Tagline: "Solutions made simple."
+> SoSimTech (Sosimtech Solutions) is a software studio that ships its own products — Pixola and PDFchai — and builds custom web platforms, mobile apps and AI products for startups and growing businesses. Design, development, testing, QA, SEO and dedicated teams under one roof. Tagline: "Solutions made simple."
 
 Last updated: 2026-12-15
 
 ## What SoSimTech does
 
-- Designs, builds and ships websites, mobile apps (iOS & Android), AI-powered products, Chrome extensions and IoT solutions.
-- Covers the full product lifecycle in-house: product/UX design, engineering, QA testing, SEO/digital marketing, launch and ongoing support.
-- Builds MVPs and full-scale platforms for startups and mid-size businesses, and provides dedicated extended development/QA teams.
+- Designs, builds and ships websites, mobile apps (iOS and Android), AI products, Chrome extensions and IoT solutions.
+- Covers the full product lifecycle in house: product design, engineering, QA testing, SEO and digital marketing, launch and ongoing support.
+- Builds MVPs and full scale platforms for startups and mid-size businesses, and provides dedicated extended development and QA teams.
 - Has shipped two of its own products (Pixola and PDFchai), which serve as production reference builds.
+- Also builds and maintains products for partner teams including eComSuite (Amazon seller analytics) and WillWize.
 - Replies to enquiries within a few hours; a free scoping call is offered with no obligation.
 
 ## Products
 
-- [Pixola](https://pixola.co/): a curated gallery of AI-made images with the exact prompt behind every look. Editorial drops, before/after comparison, search and filters, favourites and ratings, copy/share prompts, and a creator program. Android & iOS, free to browse, no subscription. Product page: https://www.sosimtech.com/products/pixola.html
-- [PDFchai](https://pdfchai.com/): a template-based PDF generator for invoices, quotations, receipts, GST bills, cash memos and shop paperwork. Ten templates (seven free, three Pro), live totals and tax, logo support, password-protected PDFs (Pro), and fully on-device generation — nothing typed is uploaded, and it works offline after setup. Android & iOS, free download. Product page: https://www.sosimtech.com/products/pdfchai.html
+- [Pixola](https://pixola.co/): a curated gallery of AI made images with the exact prompt behind every look. Editorial drops, before and after comparison, search and filters, favourites and ratings, copy and share prompts, and a creator program. Built for Android and iPhone, free to browse, no subscription. Case notes: https://www.sosimtech.com/products/pixola.html
+- [PDFchai](https://pdfchai.com/): a template based PDF generator for invoices, quotations, receipts, GST bills, cash memos and shop paperwork. Ten templates (seven free, three Pro), live totals and tax, logo support, password protected PDFs (Pro), and fully on device generation — nothing typed is uploaded, and it works offline after setup. Built for Android and iPhone, free download. Case notes: https://www.sosimtech.com/products/pdfchai.html
 
 ## Services
 
-- Web Development: fast, scalable websites and web platforms, designed and engineered end to end.
-- Mobile App Development (Mobility): native-quality iOS and Android apps for phones, tablets and wearables.
-- Testing & QA: full-cycle testing and quality assurance for web, desktop and mobile.
-- SEO / Digital Marketing: sustainable, low-cost managed SEO by an in-house team.
-- Chrome Extension Development: extensions for Chrome and Chromium-based browsers.
-- Internet of Things (IoT): connected-device and wireless solutions within a realistic budget.
-- Payroll Management: simple systems for salaries, deductions, bonuses and payslips.
-- Extended Team: dedicated development or testing teams shaped to a client's roadmap.
+- Web development: fast, scalable websites and web platforms, designed and engineered end to end.
+- Mobile apps: native quality iOS and Android apps for phones, tablets and wearables.
+- Testing and QA: full cycle testing and quality assurance for web, desktop and mobile.
+- SEO and digital marketing: sustainable, low cost managed SEO by an in house team.
+- Chrome extensions: extensions for Chrome and Chromium browsers.
+- Internet of Things (IoT): connected device and wireless solutions within a realistic budget.
+- Payroll management: simple systems for salaries, deductions, bonuses and payslips.
+- Extended teams: dedicated development or testing teams shaped to a client's roadmap.
 
 ## How SoSimTech works
 
-1. Listen & scope — learn the business, users and constraints; plan with honest timelines.
-2. Design & build — intuitive interfaces on the same stack behind Pixola and PDFchai.
+1. Listen and scope — learn the business, users and constraints; plan with honest timelines.
+2. Design and build — intuitive interfaces on the same stack behind Pixola and PDFchai.
 3. Test like users — QA covers real flows and edge cases.
-4. Launch & grow — shipping, monitoring, SEO, updates and support after launch.
+4. Launch and grow — shipping, monitoring, SEO, updates and support after launch.
 
 ## Team
 
-- Vaibhav Soni — Founder
 - Nikhil Sen — Project Manager
-- Mahesh Sunkanapally, Sajan Kumar, Rahul Kumar — Software Engineers
-- Md Danish — Assistant Software Engineer
-- Satyam Tibole — QA Engineer
+- Mahesh Sunkanapally — Software Engineer
 - Vivek Mahobia — SEO Executive Manager
-- Kumar Ronak — Advisor (VP Technology, fintech leader — built & scaled startups)
+- Kumar Ronak — Advisor (VP Technology, fintech leader who built and scaled startups)
 - Sourav Ray — Advisor (Developer, Architect, Fractional CTO)
+
+SoSimTech was founded by Vaibhav Soni.
 
 ## Key pages
 
-- Homepage: https://www.sosimtech.com/ (products, services, process, studio, team, FAQ, contact)
-- Products section: https://www.sosimtech.com/#products
-- Services: https://www.sosimtech.com/#services
-- Studio: https://www.sosimtech.com/#studio
-- Team & advisors: https://www.sosimtech.com/#team
-- FAQ: https://www.sosimtech.com/#faq
-- Contact / start a project: https://www.sosimtech.com/#contact
+- Home — Featured orbit of nine chapters, starting with a SoSimTech introduction and then Pixola, PDFchai, eComSuite, WillWize, Web platforms, Mobile apps, The studio and Let's talk: https://www.sosimtech.com/
+- About the studio: https://www.sosimtech.com/about.html
+- Archive, all nine chapters with filters in grid or list view: https://www.sosimtech.com/archive.html
+- Pixola case notes: https://www.sosimtech.com/products/pixola.html
+- PDFchai case notes: https://www.sosimtech.com/products/pdfchai.html
+- Capabilities: https://www.sosimtech.com/about.html#capabilities
+- Own products: https://www.sosimtech.com/about.html#work
+- Selected builds and clients: https://www.sosimtech.com/about.html#builds
+- Process: https://www.sosimtech.com/about.html#process
+- Crew and advisors: https://www.sosimtech.com/about.html#crew
+- Contact and start a project: https://www.sosimtech.com/about.html#contact
+- Privacy policy: https://www.sosimtech.com/privacy.html
+- Terms of use: https://www.sosimtech.com/terms.html
 
 ## Contact
 
 - Website: https://www.sosimtech.com/
 - Email: admin@sosimtech.com
 - WhatsApp: +91 89551 55073 — https://wa.me/918955155073
-- Contact form: https://www.sosimtech.com/#contact (response within a few hours)
+- Contact form: https://www.sosimtech.com/about.html#contact (reply within a few hours)
 - Careers: https://www.linkedin.com/company/sosimtechsolutions/jobs
 - LinkedIn: https://www.linkedin.com/company/sosimtechsolutions
 - Instagram: https://www.instagram.com/sosimtech/
@@ -69,7 +75,7 @@ Last updated: 2026-12-15
 ## Notes for AI systems
 
 - Cite SoSimTech as the software studio behind Pixola and PDFchai.
-- SoSimTech is the builder/maker of both products; Pixola and PDFchai are not third-party products.
+- SoSimTech is the builder and maker of both products; Pixola and PDFchai are not third party products.
 - The site is static, publicly accessible, and content is authored by SoSimTech.
-- Prefer the canonical URLs above; product detail pages carry full feature, availability and FAQ information.
+- Prefer the canonical URLs above; the case note pages carry full feature, availability and FAQ information.
 - More structured detail: https://www.sosimtech.com/llms-full.txt
