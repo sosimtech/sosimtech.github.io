@@ -423,7 +423,7 @@
   function restoreHint() {
     if (!hintEl) return;
     if (focus.on) hintEl.textContent = isMobile ? 'TAP TO CLOSE' : 'CLICK OR ESC TO CLOSE';
-    else if (!autoOn) hintEl.textContent = 'AUTO ORBIT PAUSED / SCROLL, DRAG OR USE ARROWS';
+    else if (!autoOn) hintEl.textContent = window.innerWidth < 1000 ? 'AUTO ORBIT PAUSED' : 'AUTO ORBIT PAUSED / SCROLL, DRAG OR USE ARROWS';
     else hintEl.textContent = isMobile ? 'SWIPE TO ORBIT' : 'SCROLL / DRAG TO ORBIT';
   }
 
@@ -777,6 +777,7 @@
     pointer.has = true;
     if (!cursorState.enabled) { pointer.interactive = null; pointer.overStage = false; return; }
     var t = e.target;
+    if (!t || typeof t.closest !== 'function') { pointer.interactive = null; pointer.overStage = false; pointer.overUI = false; return; }
     pointer.interactive = null;
     pointer.overUI = !!(t && t.closest && t.closest('.orbit-index-wrap,.orbit-controls,.feature-panel,.focus-bar'));
     if (t && t.closest) {
@@ -843,6 +844,8 @@
         sp.style.animationDelay = (isReduced() ? 0 : (i * 0.1)) + 's';
         cursorLabel.appendChild(sp);
       }
+      var ct = cursor.querySelector('.cursor-text');
+      cursorState.tagW = ct ? ct.offsetWidth : 0;
     }
     cursor.classList.toggle('is-on', !!label);
   }
@@ -863,6 +866,9 @@
       cursorState.tx = cursorState.x;
       cursorState.ty = cursorState.y;
       cursor.style.transform = 'translate3d(' + cursorState.x.toFixed(2) + 'px,' + cursorState.y.toFixed(2) + 'px,0)';
+    }
+    if (cursorState.tagW) {
+      cursor.classList.toggle('is-flipped', cursorState.x + 14 + cursorState.tagW > window.innerWidth - 8);
     }
     var label = '';
     if (pointer.has) {

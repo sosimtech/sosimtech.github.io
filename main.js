@@ -585,6 +585,8 @@
         sp.style.animationDelay = (reduceMotion ? 0 : i * 0.1) + 's';
         labelEl.appendChild(sp);
       }
+      var ct = cursor.querySelector('.cursor-text');
+      s.tagW = ct ? ct.offsetWidth : 0;
     }
     function writePos() {
       cursor.style.transform = 'translate3d(' + s.x.toFixed(2) + 'px,' + s.y.toFixed(2) + 'px,0)';
@@ -597,6 +599,7 @@
       s.x += (s.tx - s.x) * k;
       s.y += (s.ty - s.y) * k;
       if (Math.abs(s.tx - s.x) < 0.05 && Math.abs(s.ty - s.y) < 0.05) { s.x = s.tx; s.y = s.ty; }
+      if (s.tagW) cursor.classList.toggle('is-flipped', s.x + 14 + s.tagW > window.innerWidth - 8);
       writePos();
       if (Math.abs(s.tx - s.x) >= 0.05 || Math.abs(s.ty - s.y) >= 0.05) {
         s.raf = window.requestAnimationFrame(tick);
@@ -611,6 +614,8 @@
     }
     function hide() {
       s.has = false;
+      s.tagW = 0;
+      cursor.classList.remove('is-flipped');
       cursor.classList.remove('is-on');
       s.label = '';
       labelEl.textContent = '';
