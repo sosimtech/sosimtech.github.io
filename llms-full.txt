@@ -34,7 +34,7 @@ Curated gallery of AI made images with the exact prompt behind every look.
 - One tap copy and share of prompts for ChatGPT, Gemini, Grok or Perplexity.
 - Creator program: apply from Community, then Become a Creator (approved creators are featured in drops and earn from prompts).
 - Free to browse; no subscription. Prompt actions use optional rewarded unlocks (two unlocks per short video, one per prompt).
-- Android and iPhone; app store listings coming soon, live gallery at pixola.co.
+- Android and iPhone; the app is in store review and launching soon. Live gallery at pixola.co.
 - Launch facts: 5 editorial drops at launch, 11 curated looks in the preview.
 - FAQ: Pixola is not an image generator; it is a curated gallery and prompt library.
 
@@ -51,7 +51,7 @@ Template based PDF generator for invoices, quotations, receipts and shop paperwo
 - Password protected PDFs (Pro).
 - Identical PDF output on Android and iPhone.
 - If a user signs in, only login details, template access and a notification token are stored online.
-- Free download; app store listings coming soon; overview at pdfchai.com.
+- Free download; available now on Google Play for Android (https://play.google.com/store/apps/details?id=com.pdfchai.app); iPhone listing coming soon; overview at pdfchai.com.
 - Fact: from template to finished PDF in about one minute.
 
 ## Selected builds
@@ -126,7 +126,7 @@ No. It is a curated gallery and prompt library; users take prompts to the AI app
 No. Browsing, favourites, ratings and the prompt library are free. Prompt actions use optional rewarded unlocks; no subscription.
 
 ### Where can I get the Pixola app?
-Pixola is built for Android and iPhone. App store listings are coming soon; the live gallery is at pixola.co.
+Pixola is built for Android and iPhone. The app is in store review and launching soon; the live gallery is at pixola.co.
 
 ### Can I become a creator in Pixola?
 Yes. Apply from Community, then Become a Creator inside the app. Approved creators are featured in editorial drops and earn from their prompts.
@@ -144,7 +144,7 @@ Yes. PDF output is identical on Android and iPhone.
 Yes. Add a logo to any bill and it prints at the top.
 
 ### What does PDFchai cost?
-Free download for Android and iPhone. Seven templates are free; GST Tax Invoice, Quotation and Ledger Statement are Pro formats available on request. App store listings are coming soon.
+Free download. PDFchai is available now on Google Play for Android (https://play.google.com/store/apps/details?id=com.pdfchai.app); an iPhone listing is coming soon. Seven templates are free; GST Tax Invoice, Quotation and Ledger Statement are Pro formats available on request.
 
 ### Can I get a custom PDFchai template?
 Yes. Describe your paperwork and PDFchai will build a template for it.

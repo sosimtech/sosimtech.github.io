@@ -7,6 +7,7 @@
   var script = document.currentScript;
   var baseUrl = script && script.src ? new URL('.', script.src) : new URL('./', location.href);
   var meshUrl = new URL('assets/orbit/logo-mesh.bin', baseUrl).href;
+  var meshUrlGz = new URL('assets/orbit/logo-mesh.bin.gz', baseUrl).href;
   var canvases = Array.prototype.slice.call(document.querySelectorAll('canvas.logo-canvas'));
   if (!canvases.length) return;
 
@@ -86,11 +87,32 @@
   ].join('\n');
 
   var meshPromise = null;
+  function fetchMesh(url) {
+    return fetch(url).then(function (r) {
+      if (!r.ok) throw new Error('logo mesh ' + r.status);
+      return r.arrayBuffer();
+    });
+  }
+  function gunzipBuffer(buf) {
+    if (typeof DecompressionStream !== 'function' || typeof Blob !== 'function') {
+      return Promise.reject(new Error('gzip decode unavailable'));
+    }
+    var stream = new Blob([buf]).stream().pipeThrough(new DecompressionStream('gzip'));
+    return new Response(stream).arrayBuffer();
+  }
   function loadMesh() {
     if (!meshPromise) {
-      meshPromise = fetch(meshUrl).then(function (r) {
+      // Prefer the ~106 KB gzipped mesh; fall back to the raw mesh on old engines
+      // or if a host already served the .gz pre-decompressed.
+      meshPromise = fetch(meshUrlGz).then(function (r) {
         if (!r.ok) throw new Error('logo mesh ' + r.status);
         return r.arrayBuffer();
+      }).then(function (buf) {
+        var dv = new DataView(buf);
+        var isGzip = buf.byteLength > 2 && dv.getUint8(0) === 0x1f && dv.getUint8(1) === 0x8b;
+        return isGzip ? gunzipBuffer(buf) : buf;
+      }).catch(function () {
+        return fetchMesh(meshUrl);
       }).then(parseMesh);
     }
     return meshPromise;
@@ -98,8 +120,9 @@
 
   function parseMesh(buf) {
     var dv = new DataView(buf);
-    if (dv.getUint32(0, true) !== 0x534c4731) throw new Error('logo mesh signature');
+    if (dv.byteLength < 20 || dv.getUint32(0, true) !== 0x534c4731) throw new Error('logo mesh signature');
     var count = dv.getUint32(4, true);
+    if (!count || count > 200000 || dv.byteLength < 20 + count * 9) throw new Error('logo mesh bounds');
     var aspect = dv.getFloat32(8, true);
     var height = dv.getFloat32(12, true);
     var depth = dv.getFloat32(16, true);
@@ -190,20 +213,30 @@
   var running = false;
   var lastTime = 0;
   var staticDrawn = false;
-  function invalidateStatic() { staticDrawn = false; }
+  var rafId = 0;
+  function schedule() {
+    if (!running || rafId || document.hidden) return;
+    rafId = window.requestAnimationFrame(frame);
+  }
+  function invalidateStatic() {
+    staticDrawn = false;
+    schedule();
+  }
   window.__sosimLogoIntro = function () {
     var t = performance.now();
     for (var i = 0; i < instances.length; i++) instances[i].introStart = t;
-    staticDrawn = false;
+    invalidateStatic();
   };
   window.addEventListener('resize', invalidateStatic, { passive: true });
   document.addEventListener('visibilitychange', invalidateStatic);
   window.addEventListener('pageshow', invalidateStatic);
   window.addEventListener('focus', invalidateStatic);
   if (reduceMotion && reduceMotion.addEventListener) reduceMotion.addEventListener('change', invalidateStatic);
+  else if (reduceMotion && reduceMotion.addListener) reduceMotion.addListener(invalidateStatic);
 
   function frame(now) {
-    if (document.hidden) { lastTime = now; window.requestAnimationFrame(frame); return; }
+    rafId = 0;
+    if (document.hidden) { lastTime = now; return; }
     var dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000 || 0.016));
     lastTime = now;
     var reduced = reduceMotion && reduceMotion.matches;
@@ -212,10 +245,10 @@
         for (var j = 0; j < instances.length; j++) instances[j].update(now, 0);
         staticDrawn = true;
       }
-    } else {
-      for (var i = 0; i < instances.length; i++) instances[i].update(now, dt);
+      return;
     }
-    window.requestAnimationFrame(frame);
+    for (var i = 0; i < instances.length; i++) instances[i].update(now, dt);
+    schedule();
   }
 
   function LogoInstance(canvas, mesh) {
@@ -239,7 +272,7 @@
   LogoInstance.prototype.init = function () {
     var gl = null;
     try {
-      var opts = { alpha: true, antialias: true, premultipliedAlpha: true, depth: true, preserveDrawingBuffer: true, powerPreference: 'low-power' };
+      var opts = { alpha: true, antialias: true, premultipliedAlpha: true, depth: true, preserveDrawingBuffer: false, powerPreference: 'low-power' };
       gl = this.canvas.getContext('webgl', opts) || this.canvas.getContext('experimental-webgl', opts);
     } catch (err) { gl = null; }
     if (!gl) return;
@@ -269,11 +302,11 @@
       this.ready = true;
       var self = this;
       if (!this.ro && window.ResizeObserver) {
-        this.ro = new ResizeObserver(function () { self.resize(); staticDrawn = false; });
+        this.ro = new ResizeObserver(function () { self.resize(); invalidateStatic(); });
         this.ro.observe(this.canvas);
       }
       if (!this.io && 'IntersectionObserver' in window) {
-        this.io = new IntersectionObserver(function (entries) { if (entries[0].isIntersecting) staticDrawn = false; self.visible = entries[0].isIntersecting; }, { threshold: 0.01 });
+        this.io = new IntersectionObserver(function (entries) { if (entries[0].isIntersecting) invalidateStatic(); self.visible = entries[0].isIntersecting; }, { threshold: 0.01 });
         this.io.observe(this.canvas);
       }
       if (!this.boundContext) {
@@ -288,7 +321,7 @@
           self.gl = null;
           self.introStart = performance.now() - 2000;
           self.init();
-          staticDrawn = false;
+          invalidateStatic();
         }, false);
       }
       this.update(performance.now(), 0.016);
@@ -382,7 +415,7 @@
   loadMesh().then(function (mesh) {
     instances = canvases.map(function (c) { return new LogoInstance(c, mesh); }).filter(function (inst) { return inst.ready; });
     if (!instances.length) return;
-    if (!running) { running = true; lastTime = performance.now(); window.requestAnimationFrame(frame); }
+    if (!running) { running = true; lastTime = performance.now(); schedule(); }
   }).catch(function (err) {
     if (window.console && console.warn) console.warn('SoSimTech logo mesh unavailable, using flat fallback.', err && err.message ? err.message : err);
   });

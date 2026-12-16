@@ -2,7 +2,7 @@
 
 > SoSimTech (Sosimtech Solutions) is a software studio that ships its own products — Pixola and PDFchai — and builds custom web platforms, mobile apps and AI products for startups and growing businesses. Design, development, testing, QA, SEO and dedicated teams under one roof. Tagline: "Solutions made simple."
 
-Last updated: 2026-12-15
+Last updated: 2026-12-16
 
 ## What SoSimTech does
 
@@ -11,12 +11,13 @@ Last updated: 2026-12-15
 - Builds MVPs and full scale platforms for startups and mid-size businesses, and provides dedicated extended development and QA teams.
 - Has shipped two of its own products (Pixola and PDFchai), which serve as production reference builds.
 - Also builds and maintains products for partner teams including eComSuite (Amazon seller analytics) and WillWize.
+- Trusted by teams at SumZero, Watts Electronics, Troposphere, eComSuite and WillWize.
 - Replies to enquiries within a few hours; a free scoping call is offered with no obligation.
 
 ## Products
 
-- [Pixola](https://pixola.co/): a curated gallery of AI made images with the exact prompt behind every look. Editorial drops, before and after comparison, search and filters, favourites and ratings, copy and share prompts, and a creator program. Built for Android and iPhone, free to browse, no subscription. Case notes: https://www.sosimtech.com/products/pixola.html
-- [PDFchai](https://pdfchai.com/): a template based PDF generator for invoices, quotations, receipts, GST bills, cash memos and shop paperwork. Ten templates (seven free, three Pro), live totals and tax, logo support, password protected PDFs (Pro), and fully on device generation — nothing typed is uploaded, and it works offline after setup. Built for Android and iPhone, free download. Case notes: https://www.sosimtech.com/products/pdfchai.html
+- [Pixola](https://pixola.co/): a curated gallery of AI made images with the exact prompt behind every look. Editorial drops, before and after comparison, search and filters, favourites and ratings, copy and share prompts, and a creator program. Android and iPhone; the app is in store review and launching soon (live gallery at pixola.co), free to browse, no subscription. Case notes: https://www.sosimtech.com/products/pixola.html
+- [PDFchai](https://pdfchai.com/): a template based PDF generator for invoices, quotations, receipts, GST bills, cash memos and shop paperwork. Ten templates (seven free, three Pro), live totals and tax, logo support, password protected PDFs (Pro), and fully on device generation — nothing typed is uploaded, and it works offline after setup. Free download on Google Play for Android (https://play.google.com/store/apps/details?id=com.pdfchai.app); iPhone listing coming soon. Case notes: https://www.sosimtech.com/products/pdfchai.html
 
 ## Services
 

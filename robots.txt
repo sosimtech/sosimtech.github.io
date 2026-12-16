@@ -3,6 +3,7 @@
 
 User-agent: *
 Allow: /
+Disallow: /tools/
 
 # AI / answer-engine crawlers (explicitly welcome)
 User-agent: GPTBot
