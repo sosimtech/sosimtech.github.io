@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow" />
+<title>Orbit poster lab</title>
+<style>
+@font-face{font-family:'SG';src:url('/assets/fonts/space-grotesk-latin.woff2') format('woff2');font-weight:300 700;font-style:normal;font-display:block}
+@font-face{font-family:'JBM';src:url('/assets/fonts/jetbrains-mono-latin.woff2') format('woff2');font-weight:400 700;font-style:normal;font-display:block}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;width:1920px;height:1080px;overflow:hidden;background:#111}
+.poster{position:relative;display:none;width:1920px;height:1080px;overflow:hidden;font-family:'SG',Arial,sans-serif;color:#14161d}
+.poster.on{display:block}
+.poster .mono{font-family:'JBM',monospace;font-weight:600;letter-spacing:.01em}
+.poster .grain{position:absolute;inset:0;z-index:50;pointer-events:none;opacity:.16;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E")}
+.top{position:absolute;left:64px;right:64px;top:48px;display:flex;justify-content:space-between;align-items:flex-start;z-index:20;font-size:22px;line-height:1.2;text-transform:uppercase}
+.top .r{text-align:right}
+.tag{position:absolute;z-index:20;display:inline-flex;align-items:center;gap:12px;padding:12px 18px;border-radius:999px;font-family:'JBM',monospace;font-weight:700;font-size:20px;line-height:1;text-transform:uppercase;letter-spacing:.02em}
+.tag svg{width:20px;height:20px;flex:none}
+.big{position:absolute;font-weight:700;letter-spacing:-.075em;line-height:.8;z-index:5;white-space:nowrap}
+.outline{-webkit-text-stroke:4px currentColor;color:transparent!important}
+
+/* 01 PIXOLA */
+.p1{background:#130b22;color:#f3ead9}
+.p1 .halo{position:absolute;left:50%;top:52%;width:980px;height:980px;margin:-490px 0 0 -490px;border-radius:50%;border:2px solid rgba(243,234,217,.22);z-index:1}
+.p1 .halo::after{content:"";position:absolute;inset:110px;border-radius:50%;border:2px dashed rgba(243,234,217,.16)}
+.p1 .title{left:50%;top:176px;transform:translateX(-50%);font-size:348px;color:#f3ead9;z-index:6}
+.p1 .title .dot{display:inline-block;width:92px;height:92px;border-radius:50%;background:#ff8ac7;margin-left:14px;vertical-align:top;margin-top:18px}
+.p1 .tagline{position:absolute;left:64px;top:98px;z-index:20;max-width:420px;font-size:30px;font-weight:600;line-height:1.08;letter-spacing:-.03em;color:#f3ead9}
+.p1 .pill-violet{left:64px;bottom:58px;background:#7b4dff;color:#f3ead9}
+.p1 .pill-blush{right:64px;bottom:58px;background:#ff8ac7;color:#1b0f2c}
+.p1 .card{position:absolute;z-index:10;overflow:hidden;border-radius:22px;box-shadow:0 34px 60px rgba(0,0,0,.42);background:#2a1a3d}
+.p1 .card img{width:100%;height:100%;object-fit:cover;display:block}
+.p1 .c1{left:210px;top:514px;width:330px;height:620px;transform:rotate(-7deg);border:4px solid #f3ead9}
+.p1 .c2{left:560px;top:492px;width:356px;height:650px;transform:rotate(-2deg);z-index:12;border:4px solid #f3ead9}
+.p1 .c3{left:952px;top:486px;width:364px;height:650px;transform:rotate(3deg);z-index:13;border:4px solid #f3ead9}
+.p1 .c4{left:1348px;top:520px;width:330px;height:600px;transform:rotate(8deg);z-index:11;border:4px solid #f3ead9}
+.p1 .burst{position:absolute;right:176px;top:258px;z-index:15;width:190px;height:190px;animation:none}
+.p1 .kicker{position:absolute;left:50%;top:492px;transform:translate(-50%,-50%);z-index:18;background:#f3ead9;color:#130b22;padding:18px 28px;border-radius:999px;font-size:28px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;box-shadow:0 8px 0 #7b4dff}
+.p1 .corner{position:absolute;left:64px;top:180px;z-index:20;font-size:19px;line-height:1.45;color:rgba(243,234,217,.7);text-transform:uppercase}
+
+/* 02 PDFCHAI */
+.p2{background:#1d46f2;color:#fff4e2}
+.p2 .sun{position:absolute;right:-150px;top:-230px;width:840px;height:840px;border-radius:50%;background:#f5ff3b;z-index:1}
+.p2 .title{left:58px;top:150px;font-size:326px;color:#fff4e2;z-index:4;letter-spacing:-.072em}
+.p2 .sub{position:absolute;left:68px;top:86px;z-index:20;max-width:520px;font-size:26px;font-weight:600;line-height:1.12;letter-spacing:-.02em}
+.p2 .stamp{position:absolute;right:120px;top:150px;width:258px;height:258px;border-radius:50%;background:#14161d;color:#f5ff3b;z-index:30;display:flex;align-items:center;justify-content:center;text-align:center;font-family:'JBM',monospace;font-weight:700;font-size:27px;line-height:1.16;text-transform:uppercase;transform:rotate(9deg);border:5px solid #f5ff3b;box-shadow:0 0 0 8px #14161d}
+.p2 .paper{position:absolute;z-index:12;background:#fffdf7;color:#14161d;box-shadow:0 36px 60px rgba(8,18,75,.4);padding:38px 42px;overflow:hidden}
+.p2 .sheet-a{left:420px;top:548px;width:660px;height:760px;transform:rotate(-6deg);z-index:14}
+.p2 .sheet-b{left:1096px;top:566px;width:540px;height:760px;transform:rotate(5deg);z-index:13}
+.p2 .ph{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:3px solid #14161d;padding-bottom:20px;margin-bottom:24px}
+.p2 .ph h4{margin:0;font-size:40px;font-weight:700;letter-spacing:-.04em;line-height:.95}
+.p2 .ph small{font-family:'JBM',monospace;font-weight:600;font-size:16px;line-height:1.5;text-align:right}
+.p2 .rows{display:grid;gap:16px;font-family:'JBM',monospace;font-size:20px;font-weight:500}
+.p2 .row{display:flex;justify-content:space-between;gap:20px;border-bottom:1px solid #d9d4c8;padding-bottom:14px}
+.p2 .row.total{border-bottom:0;border-top:3px solid #14161d;padding-top:18px;font-weight:700;font-size:28px;align-items:baseline}
+.p2 .paid{position:absolute;right:40px;bottom:44px;border:5px solid #1d46f2;color:#1d46f2;font-family:'JBM',monospace;font-weight:700;font-size:28px;padding:10px 20px;transform:rotate(-8deg);border-radius:8px;letter-spacing:.08em}
+.p2 .paper-note{font-family:'JBM',monospace;font-size:18px;font-weight:500;line-height:1.5;margin-top:26px;color:#3b3a38}
+.p2 .ticker{position:absolute;left:64px;top:498px;z-index:19;font-size:36px;font-weight:600;letter-spacing:-.03em;line-height:1.05;max-width:400px;color:#fff4e2}
+.p2 .pill-bottom{left:64px;bottom:58px;background:#f5ff3b;color:#14161d}
+.p2 .pill-bottom2{right:64px;bottom:58px;background:#fff4e2;color:#14161d}
+
+/* 03 ECOMSUITE */
+.p3{background:#def25b;color:#11241b}
+.p3 .stripes{position:absolute;left:0;top:0;bottom:0;width:92px;z-index:1;background:repeating-linear-gradient(180deg,#11241b 0 22px,transparent 22px 44px);opacity:.92}
+.p3 .title-a{left:138px;top:148px;font-size:404px;letter-spacing:-.085em;z-index:6;color:#11241b;line-height:.78}
+.p3 .title-b{right:68px;top:420px;font-size:238px;color:#ff5a1f;z-index:8;letter-spacing:-.065em;line-height:.8}
+.p3 .tagline{position:absolute;left:152px;top:548px;z-index:9;font-size:31px;font-weight:600;letter-spacing:-.025em;line-height:1.08;max-width:430px}
+.p3 .tagline b{background:#11241b;color:#def25b;padding:2px 10px;border-radius:6px;display:inline-block}
+.p3 .dash{position:absolute;right:74px;top:126px;width:570px;height:310px;background:#11241b;color:#fff4e2;z-index:10;border-radius:26px;padding:30px 32px;box-shadow:0 28px 0 rgba(17,36,27,.18);transform:rotate(2.5deg)}
+.p3 .dash-top{display:flex;justify-content:space-between;align-items:center;font-family:'JBM',monospace;font-size:18px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;color:#a9c79b}
+.p3 .dash-top b{color:#def25b}
+.p3 .dash-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:28px;margin-top:26px;align-items:end}
+.p3 .bars{display:flex;align-items:flex-end;gap:12px;height:154px}
+.p3 .bars i{display:block;flex:1;border-radius:10px 10px 4px 4px;background:#ff5a1f}
+.p3 .bars i:nth-child(2){height:42%;background:#def25b}
+.p3 .bars i:nth-child(1){height:26%;background:#9fb39b}
+.p3 .bars i:nth-child(3){height:60%;background:#def25b}
+.p3 .bars i:nth-child(4){height:78%;background:#ff5a1f}
+.p3 .bars i:nth-child(5){height:64%;background:#fff4e2}
+.p3 .bars i:nth-child(6){height:100%;background:#ff5a1f}
+.p3 .bars i:nth-child(7){height:84%;background:#def25b}
+.p3 .dash-num{font-size:64px;font-weight:700;letter-spacing:-.06em;line-height:.88;color:#fff4e2}
+.p3 .dash-num small{display:block;font-family:'JBM',monospace;font-size:16px;letter-spacing:.04em;font-weight:600;color:#a9c79b;margin-bottom:12px;text-transform:uppercase}
+.p3 .dash-row{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+.p3 .dash-row span{font-family:'JBM',monospace;font-size:15px;font-weight:600;border:1px solid rgba(255,244,226,.28);border-radius:999px;padding:7px 12px;color:#fff4e2}
+.p3 .ticker3{position:absolute;left:152px;right:64px;top:808px;z-index:14;border-top:3px solid #11241b;border-bottom:3px solid #11241b;padding:14px 0;font-family:'JBM',monospace;font-weight:700;font-size:22px;letter-spacing:.04em;text-transform:uppercase;display:flex;justify-content:space-between;gap:20px;overflow:hidden;white-space:nowrap}
+.p3 .pill-bottom{left:152px;bottom:58px;background:#11241b;color:#def25b}
+.p3 .pill-bottom2{right:64px;bottom:58px;background:#ff5a1f;color:#14161d}
+.p3 .star{position:absolute;right:170px;top:478px;z-index:12;width:128px;height:128px;color:#11241b}
+
+/* 04 WILLWIZE */
+.p4{background:#ff5a2e;color:#17120f}
+.p4 .checker{position:absolute;left:0;right:0;bottom:0;height:240px;z-index:1;background:conic-gradient(#17120f 25%,#ff5a2e 0 50%,#17120f 0 75%,#ff5a2e 0) 0 0/120px 120px;opacity:.96}
+.p4 .title-a{left:56px;top:142px;font-size:438px;color:#17120f;z-index:5;line-height:.78}
+.p4 .title-b{right:60px;top:426px;font-size:438px;color:#fff3e2;z-index:6;line-height:.78;-webkit-text-stroke:0}
+.p4 .eye{position:absolute;left:760px;top:196px;width:560px;height:290px;z-index:9;background:#fff3e2;border:8px solid #17120f;border-radius:50% 50% 50% 50%/50% 50% 50% 50%;display:flex;align-items:center;justify-content:center;transform:rotate(-9deg);overflow:hidden}
+.p4 .eye::before{content:"";width:210px;height:210px;border-radius:50%;background:#17120f}
+.p4 .eye::after{content:"";position:absolute;width:64px;height:64px;border-radius:50%;background:#c8ff3a;margin:-22px 0 0 22px}
+.p4 .scribble{position:absolute;left:84px;top:552px;z-index:10;font-size:31px;font-weight:600;letter-spacing:-.025em;line-height:1.05;max-width:430px}
+.p4 .badge-w{position:absolute;right:104px;top:190px;width:144px;height:144px;border-radius:50%;background:#17120f;color:#c8ff3a;z-index:20;display:flex;align-items:center;justify-content:center;font-family:'JBM',monospace;font-weight:700;font-size:56px;transform:rotate(10deg)}
+.p4 .pill-bottom{left:64px;bottom:58px;background:#c8ff3a;color:#17120f}
+.p4 .pill-bottom2{right:64px;bottom:58px;background:#fff3e2;color:#17120f}
+.p4 .sub{position:absolute;left:64px;top:84px;z-index:20;font-size:25px;font-weight:600;letter-spacing:-.02em}
+
+/* 05 WEB */
+.p5{background:#f1efe8;color:#14161d}
+.p5 .gridbg{position:absolute;inset:0;z-index:1;background-image:linear-gradient(#14161d1c 1px,transparent 1px),linear-gradient(90deg,#14161d1c 1px,transparent 1px);background-size:80px 80px}
+.p5 .blueblock{position:absolute;right:-80px;top:-70px;width:880px;height:560px;background:#1d46f2;z-index:2;border-radius:0 0 0 380px}
+.p5 .title-a{left:54px;top:138px;font-size:408px;color:#14161d;z-index:8;line-height:.78}
+.p5 .title-b{left:60px;top:468px;font-size:172px;color:#1d46f2;z-index:10;line-height:.8;letter-spacing:-.065em}
+.p5 .wire{position:absolute;right:84px;top:156px;width:620px;height:480px;background:#f1efe8;border:6px solid #14161d;border-radius:26px;z-index:7;box-shadow:16px 16px 0 #14161d;overflow:hidden}
+.p5 .wbar{height:52px;border-bottom:6px solid #14161d;display:flex;align-items:center;gap:11px;padding:0 22px}
+.p5 .wbar i{width:16px;height:16px;border-radius:50%;background:#14161d;display:block}
+.p5 .wbar i:nth-child(2){background:#ff5a2e}
+.p5 .wbar i:nth-child(3){background:#1d46f2}
+.p5 .wbody{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;padding:24px}
+.p5 .whero{height:190px;border:4px solid #14161d;border-radius:16px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;background:#1d46f2;color:#fff}
+.p5 .whero b{font-size:40px;line-height:.9;letter-spacing:-.045em;font-weight:700}
+.p5 .whero span{font-family:'JBM',monospace;font-size:14px;font-weight:600;border:2px solid #fff;border-radius:999px;padding:8px 12px;align-self:flex-start}
+.p5 .wcol{display:grid;gap:14px}
+.p5 .wcol div{border:4px solid #14161d;border-radius:14px;background:#fff}
+.p5 .wcol div:nth-child(1){height:94px;background:#c8ff3a}
+.p5 .wcol div:nth-child(2){height:96px;background:#14161d}
+.p5 .wfoot{grid-column:1/-1;display:flex;gap:14px}
+.p5 .wfoot span{height:56px;flex:1;border:4px solid #14161d;border-radius:12px}
+.p5 .wfoot span:first-child{background:#ff5a2e}
+.p5 .p5note{position:absolute;left:64px;top:690px;z-index:20;font-size:30px;font-weight:600;letter-spacing:-.025em;line-height:1.08;max-width:520px}
+.p5 .pill-bottom{left:64px;bottom:58px;background:#1d46f2;color:#fff}
+.p5 .pill-bottom2{right:64px;bottom:58px;background:#14161d;color:#f1efe8}
+.p5 .cursor{position:absolute;left:692px;top:526px;z-index:30;width:66px;height:66px}
+.p5 .metrics{position:absolute;right:64px;top:668px;z-index:20;display:flex;gap:14px}
+.p5 .metrics span{font-family:'JBM',monospace;font-weight:600;font-size:17px;border:2px solid #14161d;border-radius:999px;padding:10px 15px;background:#f1efe8}
+
+/* 06 MOBILE */
+.p6{background:#0f1013;color:#c8ff3a}
+.p6 .glow{position:absolute;left:-230px;bottom:-300px;width:900px;height:900px;border-radius:50%;background:#c8ff3a;z-index:1}
+.p6 .ring{position:absolute;right:-180px;top:-190px;width:680px;height:680px;border-radius:50%;border:3px dashed #ff8a65;z-index:1}
+.p6 .title-a{left:52px;top:138px;font-size:382px;color:#c8ff3a;z-index:6;line-height:.78}
+.p6 .title-b{right:78px;top:418px;font-size:252px;color:#f4f1e8;z-index:7;line-height:.78}
+.p6 .phone{position:absolute;z-index:12;width:312px;height:640px;border-radius:48px;border:8px solid #f4f1e8;background:#1a1c22;overflow:hidden;box-shadow:0 34px 70px rgba(0,0,0,.55)}
+.p6 .phone::before{content:"";position:absolute;left:50%;top:16px;width:105px;height:26px;margin-left:-52px;border-radius:999px;background:#f4f1e8;z-index:5}
+.p6 .phone img{width:100%;height:100%;object-fit:cover;display:block}
+.p6 .ph1{left:520px;top:548px;transform:rotate(-9deg);z-index:14}
+.p6 .ph2{left:812px;top:508px;transform:rotate(-1deg);z-index:16}
+.p6 .ph3{left:1104px;top:554px;transform:rotate(8deg);z-index:14}
+.p6 .ph2 .screen{width:100%;height:100%;background:#1747e8;color:#fff4e2;padding:78px 24px 24px;display:flex;flex-direction:column;gap:12px}
+.p6 .ph2 .screen b{font-size:44px;line-height:.86;letter-spacing:-.05em}
+.p6 .ph2 .sheet{background:#fffdf7;color:#14161d;border-radius:12px;padding:16px;flex:1;margin-top:8px;font-family:'JBM',monospace;font-size:12px;font-weight:600;display:flex;flex-direction:column;gap:9px}
+.p6 .ph2 .sheet .l{display:flex;justify-content:space-between;border-bottom:1px solid #d6d0c4;padding-bottom:7px}
+.p6 .ph2 .sheet .l.t{border:0;font-size:18px;font-weight:700;margin-top:auto}
+.p6 .ph2 .slip{background:#f5ff3b;color:#14161d;border-radius:10px;padding:12px;text-align:center;font-family:'JBM',monospace;font-size:13px;font-weight:700}
+.p6 .ph3 .screen{width:100%;height:100%;background:#f4f1e8;color:#14161d;padding:84px 22px 24px;display:flex;flex-direction:column;gap:14px}
+.p6 .ph3 .screen b{font-size:33px;line-height:.9;letter-spacing:-.04em}
+.p6 .ph3 .tile{border-radius:18px;flex:1;background:#c8ff3a;border:4px solid #14161d;display:flex;align-items:flex-end;padding:16px;font-family:'JBM',monospace;font-weight:700;font-size:15px}
+.p6 .ph3 .tile:nth-of-type(2){background:#ff8a65}
+.p6 .p6note{position:absolute;left:64px;top:556px;z-index:20;font-size:36px;font-weight:600;line-height:1.04;letter-spacing:-.03em;color:#0f1013;max-width:390px}
+.p6 .pill-bottom{left:64px;bottom:58px;background:#c8ff3a;color:#14161d}
+.p6 .pill-bottom2{right:64px;bottom:58px;background:#ff8a65;color:#14161d}
+.p6 .p6sub{position:absolute;left:64px;top:86px;z-index:20;font-size:25px;font-weight:600;letter-spacing:-.02em;color:#f4f1e8}
+
+/* 07 STUDIO */
+.p7{background:#e9e2d2;color:#1a1a1a}
+.p7 .arch{position:absolute;right:72px;top:136px;width:740px;height:820px;border-radius:370px 370px 28px 28px;overflow:hidden;border:6px solid #1a1a1a;z-index:5;background:#c8c1b1}
+.p7 .arch img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.8) contrast(1.08)}
+.p7 .badge{position:absolute;left:50%;top:114px;width:176px;height:176px;border-radius:50%;background:#ff5a2e;color:#1a1a1a;border:5px solid #1a1a1a;z-index:15;display:flex;align-items:center;justify-content:center;transform:rotate(-10deg)}
+.p7 .badge svg{width:64px;height:94px}
+.p7 .title-a{left:56px;top:176px;font-size:230px;color:#1a1a1a;z-index:8;line-height:.82}
+.p7 .title-b{left:56px;top:382px;font-size:230px;color:#ff5a2e;z-index:8;line-height:.82}
+.p7 .title-c{left:58px;top:588px;font-size:206px;color:#1a1a1a;z-index:8;line-height:.82}
+.p7 .p7note{position:absolute;left:66px;top:842px;z-index:20;font-size:30px;font-weight:600;letter-spacing:-.025em;line-height:1.08;max-width:700px}
+.p7 .face{position:absolute;z-index:14;width:128px;height:128px;border-radius:50%;overflow:hidden;border:5px solid #e9e2d2;box-shadow:0 10px 0 #1a1a1a}
+.p7 .face img{width:100%;height:100%;object-fit:cover;display:block}
+.p7 .f1{left:528px;top:778px}.p7 .f2{left:632px;top:822px}.p7 .f3{left:744px;top:830px}.p7 .f4{left:842px;top:782px}
+.p7 .pill-bottom{right:64px;bottom:58px;background:#1a1a1a;color:#e9e2d2;left:auto}
+.p7 .p7sub{position:absolute;left:64px;top:86px;z-index:20;font-size:25px;font-weight:600;letter-spacing:-.02em}
+.p7 .p7tag{left:64px;bottom:58px;background:#ff5a2e;color:#1a1a1a}
+
+/* 08 LET'S TALK */
+.p8{background:#f2ff3d;color:#14161d}
+.p8 .gridbg{position:absolute;inset:0;z-index:1;background-image:linear-gradient(#14161d22 1px,transparent 1px),linear-gradient(90deg,#14161d22 1px,transparent 1px);background-size:120px 120px}
+.p8 .circle{position:absolute;left:-220px;top:190px;width:720px;height:720px;border-radius:50%;border:4px solid #14161d;z-index:2}
+.p8 .circle::after{content:"";position:absolute;inset:110px;border-radius:50%;border:4px dashed #14161d}
+.p8 .title-a{left:52px;top:142px;font-size:440px;color:#14161d;z-index:8;line-height:.78}
+.p8 .title-b{left:54px;top:470px;font-size:350px;color:#1d46f2;z-index:8;line:.8}
+.p8 .arrow{position:absolute;right:112px;top:176px;width:420px;height:420px;z-index:10;color:#14161d}
+.p8 .pin{position:absolute;right:274px;top:328px;width:128px;height:188px;color:#ff5a2e;z-index:11;transform:rotate(14deg)}
+.p8 .email{position:absolute;left:64px;top:826px;z-index:20;font-family:'JBM',monospace;font-weight:700;font-size:64px;letter-spacing:-.04em;line:1;color:#14161d;border-bottom:8px solid #14161d;padding-bottom:8px}
+.p8 .p8note{position:absolute;right:64px;top:832px;z-index:20;font-size:32px;font-weight:600;line-height:1.06;letter-spacing:-.025em;text-align:right;max-width:500px}
+.p8 .pill-bottom{left:64px;bottom:48px;background:#14161d;color:#f2ff3d}
+.p8 .pill-bottom2{right:64px;bottom:48px;background:#1d46f2;color:#fff}
+.p8 .p8sub{position:absolute;left:64px;top:86px;z-index:20;font-size:25px;font-weight:600;letter-spacing:-.02em}
+/* 00 SOSIMTECH INTRO */
+.p0{background:#f1efe8;color:#14161d}
+.p0 .gridbg{position:absolute;inset:0;z-index:1;background-image:linear-gradient(#14161d1b 1px,transparent 1px),linear-gradient(90deg,#14161d1b 1px,transparent 1px);background-size:96px 96px}
+.p0 .disc{position:absolute;right:-170px;top:-190px;width:620px;height:620px;border-radius:50%;background:#f2ff3d;z-index:2}
+.p0 .title-a{left:54px;top:142px;font-size:248px;color:#14161d;z-index:8;line-height:.8}
+.p0 .title-b{left:54px;top:346px;font-size:242px;color:#1d46f2;z-index:8;line-height:.8}
+.p0 .title-c{left:54px;top:538px;font-size:236px;color:#14161d;z-index:8;line-height:.8}
+.p0 .badge-pin{position:absolute;right:66px;top:132px;width:184px;height:184px;border-radius:30px;background:#14161d;color:#f2ff3d;display:grid;place-items:center;z-index:9;box-shadow:9px 9px 0 #ff5a2e;transform:rotate(4deg)}
+.p0 .badge-pin svg{width:94px;height:138px;transform:rotate(-12deg)}
+.p0 .badge-note{position:absolute;right:66px;top:342px;z-index:20;text-align:right;font-family:'JBM',monospace;font-weight:700;font-size:21px;line-height:1.25;text-transform:uppercase;color:#14161d}
+.p0 .desc{position:absolute;left:64px;top:758px;z-index:20;font-size:35px;font-weight:600;line-height:1.08;letter-spacing:-.03em;max-width:690px}
+.p0 .caps{position:absolute;left:64px;top:872px;z-index:20;display:flex;flex-wrap:wrap;gap:9px;max-width:1060px}
+.p0 .caps span{font-family:'JBM',monospace;font-weight:700;font-size:17px;line-height:1;letter-spacing:.015em;text-transform:uppercase;border:3px solid #14161d;border-radius:999px;padding:10px 14px;background:#f1efe8;color:#14161d}
+.p0 .caps span:nth-child(1){background:#14161d;color:#f1efe8;border-color:#14161d}
+.p0 .caps span:nth-child(2){background:#1d46f2;color:#fff;border-color:#14161d}
+.p0 .caps span:nth-child(4){background:#ff5a2e;color:#14161d;border-color:#14161d}
+.p0 .next{position:absolute;right:64px;top:760px;width:720px;z-index:20;background:#14161d;color:#f1efe8;border-radius:22px;padding:26px 30px 28px;box-shadow:10px 10px 0 #1d46f2}
+.p0 .next span{display:block;font-family:'JBM',monospace;font-weight:700;font-size:18px;line-height:1.2;letter-spacing:.03em;text-transform:uppercase;color:#f2ff3d;margin-bottom:12px}
+.p0 .next b{display:block;font-size:31px;font-weight:600;line-height:1.1;letter-spacing:-.025em}
+.p0 .pill-bottom{left:64px;bottom:40px;background:#14161d;color:#f2ff3d}
+.p0 .pill-bottom2{background:#ff5a2e;color:#14161d}
+
+</style>
+</head>
+<body>
+
+<!-- 00 INTRO -->
+<section class="poster p0" data-poster="0">
+  <div class="gridbg"></div>
+  <div class="disc"></div>
+  <div class="top mono"><span>SOSIMTECH / START HERE</span><span class="r">01 / 09<br>Software studio</span></div>
+  <div class="big title-a">SOSIMTECH</div>
+  <div class="badge-pin"><svg viewBox="0 0 160 235" fill="currentColor"><use href="#pin"/></svg></div>
+  <div class="badge-note">Solutions<br>made simple.<br>Working worldwide</div>
+  <div class="big title-b">SOFTWARE</div>
+  <div class="big title-c">THAT SHIPS<span style="color:#ff5a2e">.</span></div>
+  <div class="desc">We design, build, test and grow software. Our own products, and yours.</div>
+  <div class="caps"><span>Web platforms</span><span>Mobile apps</span><span>AI products</span><span>QA &amp; testing</span><span>SEO &amp; growth</span><span>Extended teams</span></div>
+  <div class="next"><span>01 / Start here, then orbit</span><b>Next up: Pixola, PDFchai, eComSuite, WillWize and the rest of the studio.</b></div>
+  <div class="tag pill-bottom">SOSIMTECH / SOFTWARE STUDIO</div>
+  <div class="grain"></div>
+</section>
+
+<!-- 01 -->
+<section class="poster p1" data-poster="1">
+  <div class="halo"></div>
+  <div class="top mono"><span>SoSimTech / Own product</span><span class="r">02 / 09<br>2026</span></div>
+  <div class="tagline">Find the look.<br>Get the prompt.</div>
+  <div class="corner mono">Curated AI looks<br>Exact prompts<br>iOS + Android</div>
+  <div class="big title">PIXOLA<span class="dot"></span></div>
+  <div class="card c1"><img src="/assets/products/pixola-palazzo.webp" alt=""></div>
+  <div class="card c2"><img src="/assets/products/pixola-neon-muse.webp" alt=""></div>
+  <div class="card c3"><img src="/assets/products/pixola-cyberpunk.webp" alt=""></div>
+  <div class="card c4"><img src="/assets/products/pixola-couture-cobalt.webp" alt=""></div>
+  <div class="burst"><svg viewBox="0 0 190 190" fill="none"><path d="M95 0l20 58 48-36-36 48 58 25-58 20 36 48-48-36-20 63-20-63-48 36 36-48L0 95l63-25L27 22l48 36L95 0z" fill="#7b4dff" stroke="#f3ead9" stroke-width="5"/></svg></div>
+  <div class="kicker">An AI look gallery + prompt library</div>
+  <div class="tag pill-violet"><svg viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="10" r="10"/></svg>Explore pixola.co</div>
+  <div class="tag pill-blush">Own product / Mobile</div>
+  <div class="grain"></div>
+</section>
+
+<!-- 02 -->
+<section class="poster p2" data-poster="2">
+  <div class="sun"></div>
+  <div class="top mono"><span>SoSimTech / Own product</span><span class="r">03 / 09<br>2026</span></div>
+  <div class="sub">Invoices that never leave your pocket.</div>
+  <div class="big title">PDFCHAI</div>
+  <div class="stamp">On-device<br>Zero uploads<br>Works offline</div>
+  <div class="ticker">Ten templates.<br>One minute.<br>No cloud.</div>
+  <div class="paper sheet-a">
+    <div class="ph"><h4>TAX INVOICE</h4><small>PDFCHAI STUDIO<br>INV-2026-0042<br>GSTIN 27ABCDE1234F1Z5</small></div>
+    <div class="rows">
+      <div class="row"><span>Design sprint</span><span>₹48,000.00</span></div>
+      <div class="row"><span>Interface build</span><span>₹1,20,000.00</span></div>
+      <div class="row"><span>QA + launch</span><span>₹36,000.00</span></div>
+      <div class="row"><span>CGST 9%</span><span>₹18,360.00</span></div>
+      <div class="row total"><span>Total due</span><span>₹2,22,360.00</span></div>
+    </div>
+    <div class="paper-note">Drawn entirely on your phone. Nothing is uploaded, tracked or sent to a server.</div>
+    <div class="paid">PAID</div>
+  </div>
+  <div class="paper sheet-b">
+    <div class="ph"><h4>RECEIPT</h4><small>80MM COUNTER<br>#0043</small></div>
+    <div class="rows">
+      <div class="row"><span>Filter coffee × 2</span><span>₹180.00</span></div>
+      <div class="row"><span>Masala dosa</span><span>₹140.00</span></div>
+      <div class="row"><span>Idli plate</span><span>₹90.00</span></div>
+      <div class="row"><span>Discount</span><span>− ₹20.00</span></div>
+      <div class="row total"><span>Paid</span><span>₹390.00</span></div>
+    </div>
+    <div class="paper-note">Offline at the counter.<br>Logo, totals and taxes update live.<br>Same PDF on Android and iPhone.</div>
+  </div>
+  <div class="tag pill-bottom">pdfchai.com / On-device PDF generator</div>
+  <div class="tag pill-bottom2">Own product / Productivity</div>
+  <div class="grain"></div>
+</section>
+
+<!-- 03 -->
+<section class="poster p3" data-poster="3">
+  <div class="stripes"></div>
+  <div class="top mono" style="left:152px"><span>SoSimTech / Selected build</span><span class="r" style="position:absolute;right:0;width:300px">04 / 09<br>Commerce</span></div>
+  <div class="big title-a">eCom</div>
+  <div class="big title-b">SUITE</div>
+  <div class="tagline">Amazon seller analytics,<br><b>made legible.</b><br>One quiet engine for the numbers that move the business.</div>
+  <div class="dash">
+    <div class="dash-top"><span>Seller pulse / overview</span><b>Live</b></div>
+    <div class="dash-grid">
+      <div>
+        <div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+      </div>
+      <div class="dash-num"><small>This week</small>+18.6%<br><span style="font-size:30px;letter-spacing:-.04em">velocity</span></div>
+    </div>
+    <div class="dash-row"><span>Orders</span><span>Inventory</span><span>Ad spend</span><span>Margin</span></div>
+  </div>
+  <div class="ticker3"><span>Orders</span><span>Inventory</span><span>Ad spend</span><span>Margin</span><span>Velocity</span><span>Replenishment</span></div>
+  <svg class="star" viewBox="0 0 130 130" fill="currentColor"><path d="M65 0l15 44 38-27-27 38 44 15-44 15 27 38-38-27-15 44-15-44-38 27 27-38L0 65l39-15L12 12l38 27L65 0z"/></svg>
+  <div class="tag pill-bottom">Built with the eComSuite team</div>
+  <div class="tag pill-bottom2">Selected build / Analytics</div>
+  <div class="grain"></div>
+</section>
+
+<!-- 04 -->
+<section class="poster p4" data-poster="4">
+  <div class="checker"></div>
+  <div class="top mono"><span>SoSimTech / Selected build</span><span class="r">05 / 09<br>Product</span></div>
+  <div class="sub">Product engineering, built with the WillWize team.</div>
+  <div class="big title-a">WILL</div>
+  <div class="big title-b">WIZE</div>
+  <div class="eye"></div>
+  <div class="badge-w">W</div>
+  <div class="scribble">A product built to be used, not just shipped. One team from first sketch to store listing.</div>
+  <div class="tag pill-bottom">Built with the WillWize team</div>
+  <div class="tag pill-bottom2">Selected build / Product</div>
+  <div class="grain"></div>
+</section>
+
+<!-- 05 -->
+<section class="poster p5" data-poster="5">
+  <div class="gridbg"></div>
+  <div class="blueblock"></div>
+  <div class="top mono"><span>SoSimTech / Capability</span><span class="r">06 / 09<br>Services</span></div>
+  <div class="big title-a">WEB</div>
+  <div class="big title-b">PLATFORMS</div>
+  <div class="wire">
+    <div class="wbar"><i></i><i></i><i></i></div>
+    <div class="wbody">
+      <div class="whero"><b>Fast, scalable,<br>end to end.</b><span>Start a build →</span></div>
+      <div class="wcol"><div></div><div></div></div>
+      <div class="wfoot"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+  <svg class="cursor" viewBox="0 0 66 66"><path d="M10 4l44 26-19 5 9 21-10 5-9-21-15 13V4z" fill="#ff5a2e" stroke="#14161d" stroke-width="5" stroke-linejoin="round"/></svg>
+  <div class="p5note">Designed, engineered and launched on one stack. No handoffs, no mystery vendors.</div>
+  <div class="metrics"><span>Web apps</span><span>APIs</span><span>Dashboards</span><span>SEO</span></div>
+  <div class="tag pill-bottom">Design → Build → Test → Grow</div>
+  <div class="tag pill-bottom2">Capability / Web</div>
+  <div class="grain"></div>
+</section>
+
+<!-- 06 -->
+<section class="poster p6" data-poster="6">
+  <div class="glow"></div>
+  <div class="ring"></div>
+  <div class="top mono"><span>SoSimTech / Capability</span><span class="r">07 / 09<br>Services</span></div>
+  <div class="p6sub">Native-quality apps for phones, tablets + wearables.</div>
+  <div class="big title-a">MOBILE</div>
+  <div class="big title-b">APPS</div>
+  <div class="p6note">iOS + Android. One team from first tap to app-store listing.</div>
+  <div class="phone ph1"><img src="/assets/products/pixola-neon-muse.webp" alt=""></div>
+  <div class="phone ph2"><div class="screen"><b>PDF<br>CHAI</b><div class="sheet"><div class="l"><span>Design sprint</span><span>₹48,000</span></div><div class="l"><span>Interface build</span><span>₹1,20,000</span></div><div class="l"><span>QA + launch</span><span>₹36,000</span></div><div class="l t"><span>Total</span><span>₹2,22,360</span></div></div><div class="slip">Drawn on-device · PDF ready</div></div></div>
+  <div class="phone ph3"><div class="screen"><b>Your week,<br>at a glance.</b><div class="tile">Today / 04 tasks</div><div class="tile">Ship / Ready</div><div class="tile" style="background:#f5ff3b">Notes / 12</div></div></div>
+  <div class="tag pill-bottom" style="background:#0f1013;color:#c8ff3a">iOS + Android / App Store ready</div>
+  <div class="tag pill-bottom2">Capability / Mobile</div>
+  <div class="grain"></div>
+</section>
+
+<!-- 07 -->
+<section class="poster p7" data-poster="7">
+  <div class="arch"><img src="/assets/hero-team-1400.webp" alt=""></div>
+  <div class="badge"><svg viewBox="0 0 160 235" fill="#1a1a1a"><use href="#pin"/></svg></div>
+  <div class="top mono"><span>SoSimTech / The studio</span><span class="r">08 / 09<br>People</span></div>
+  <div class="p7sub">Small crew. Shipped products. Serious craft.</div>
+  <div class="big title-a">SMALL</div>
+  <div class="big title-b">CREW.</div>
+  <div class="big title-c">FULL STACK.</div>
+  <div class="p7note">Design, engineering, QA and growth at one table — with advisors who have scaled products before.</div>
+  <div class="tag p7tag">One team / Idea to app store</div>
+  <div class="tag pill-bottom">Working worldwide</div>
+  <div class="grain"></div>
+</section>
+
+<!-- 08 -->
+<section class="poster p8" data-poster="8">
+  <div class="gridbg"></div>
+  <div class="circle"></div>
+  <div class="top mono"><span>SoSimTech / Next chapter</span><span class="r">09 / 09<br>Contact</span></div>
+  <div class="p8sub">Your idea → shipped software.</div>
+  <div class="big title-a">MAKE</div>
+  <div class="big title-b">IT REAL.</div>
+  <svg class="arrow" viewBox="0 0 420 420" fill="none" stroke="currentColor" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"><path d="M80 340L340 80M130 80h210v210"/></svg>
+  <svg class="pin" viewBox="0 0 160 235" fill="currentColor"><use href="#pin"/></svg>
+  <div class="email">admin@sosimtech.com</div>
+  <div class="p8note">Tell us what you want to ship.<br>We reply within a few hours.</div>
+  <div class="tag pill-bottom">Free scoping call / No obligation</div>
+  <div class="tag pill-bottom2">Let's talk / Working worldwide</div>
+  <div class="grain"></div>
+</section>
+
+<!-- pinwheel symbol -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pin" viewBox="0 0 160 235">
+    <path d="M73.5066 82.8904C70.6323 80.7218 68.7457 77.3155 68.7457 73.4438C68.7457 73.2457 68.7951 73.0576 68.805 72.8596C63.0762 71.8892 47.7763 69.2057 31.9925 65.6706C30.3726 65.3142 28.9404 64.7696 27.607 64.1259L45.8009 99.9913C62.6811 99.9418 71.1261 87.2473 73.5066 82.8904Z"/>
+    <path d="M45.7811 103.932C45.6329 103.932 45.4847 103.932 45.3465 103.932C41.6129 107.21 20.4854 125.44 0 136.431C44.8723 142.749 57.4658 134.807 57.5942 134.718L62.6514 131.985C71.7286 119.409 74.3856 97.4762 75.1362 87.5642C70.9483 93.7134 61.6242 103.932 45.7811 103.932Z"/>
+    <path d="M80.5193 234.105H87.2161V123.132L80.5193 126.747V234.105Z"/>
+    <path d="M71.1754 66.3341C73.1707 63.6903 76.2227 61.9376 79.7094 61.6801V44.3218C79.7094 35.5386 81.0132 28.4388 83.68 22.8342L53.6335 41.8462C53.5841 41.8759 53.5248 41.866 53.4754 41.8858C53.3964 41.9255 53.347 41.9948 53.2581 42.0245C53.2581 42.0245 52.863 42.2522 52.7544 42.9949C52.5074 44.5594 53.2384 49.4808 65.3577 61.2147L71.1754 66.3341Z"/>
+    <path d="M72.6373 73.4438C72.6373 77.8304 76.203 81.4051 80.5786 81.4051C83.3442 81.4051 85.7839 79.9693 87.2062 77.8205C87.2161 77.7908 87.2062 77.7611 87.2161 77.7314C87.2457 77.6522 87.3248 77.6126 87.3643 77.5334C88.0853 76.3352 88.5298 74.9489 88.5298 73.4438C88.5298 70.5524 86.9692 68.0471 84.6678 66.651C84.648 66.6411 84.6184 66.6411 84.5986 66.6311C84.5888 66.6212 84.5789 66.6113 84.569 66.6014C83.3936 65.9083 82.0503 65.4924 80.5885 65.4924C76.1931 65.4825 72.6373 69.0572 72.6373 73.4438Z"/>
+    <path d="M68.0739 68.7898L62.7205 64.0764C52.4086 54.105 47.9342 46.9161 48.9812 42.0542C49.1886 41.064 49.6035 40.3114 50.0578 39.7569L25.7005 0L19.9322 34.8455C19.7742 35.7961 16.2776 58.1748 32.8319 61.8782C47.4008 65.1261 61.5549 67.661 68.0739 68.7898Z"/>
+    <path d="M113.776 50.7779C113.776 50.768 113.766 50.768 113.756 50.7581C113.707 50.669 113.134 49.7283 111.623 49.4114C109.924 49.055 105.983 49.3124 98.6538 55.016C93.8733 58.7392 90.4853 62.195 88.4605 64.6805C90.8607 66.849 92.4015 69.9682 92.4015 73.4537C92.4015 74.4439 92.2435 75.3846 92.0163 76.3055C99.3946 75.9986 118.112 76.1471 131.644 83.9994L113.776 50.7977C113.776 50.7878 113.776 50.7779 113.776 50.7779Z"/>
+    <path d="M100.284 93.5847L89.2013 81.5041C87.0382 83.8311 83.9862 85.3065 80.5785 85.3065C80.1044 85.3065 79.65 85.2174 79.1957 85.1679C78.7809 92.4063 76.9437 113.389 69.3579 128.371L103.918 109.685C107.899 100.625 100.6 93.8718 100.284 93.5847Z"/>
+    <path d="M112.877 10.4368C103.899 10.9814 97.2217 13.1302 92.5301 17.2197C92.5103 17.2296 92.5004 17.2495 92.4905 17.2594L92.4411 17.2891C86.3172 22.6758 83.601 31.4193 83.601 44.3218V62.0366C84.1443 62.1851 84.6974 62.3238 85.211 62.5416C87.7692 59.3135 91.73 55.4814 96.2735 51.9365C102.921 46.7577 108.442 44.6386 112.63 45.6487C113.924 45.9556 114.823 46.52 115.534 47.0944C125.461 37.519 150.124 20.8835 159.972 14.3679C150.48 12.7341 128.799 9.47631 112.877 10.4368Z"/>
+    <path d="M93.2511 80.1673L103 90.8121C106.269 93.7134 111.435 101.685 107.652 110.854L121.747 130.51L140.138 156.176L142.311 135.362C142.341 135.104 142.41 134.866 142.529 134.649C142.667 134.025 143.131 130.906 143.2 117.637C143.279 102.12 136.513 92.8222 136.099 92.2677C124.898 80.6822 102.417 79.9297 93.2511 80.1673Z"/>
+  </symbol>
+</svg>
+
+<script>
+  const id = new URLSearchParams(location.search).get('id') || '0';
+  document.querySelectorAll('.poster').forEach(p => p.classList.toggle('on', p.dataset.poster === id));
+  // clip pin path from index symbol if needed
+</script>
+</body>
+</html>
